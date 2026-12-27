@@ -1,0 +1,479 @@
+{
+  "version": 1,
+  "meta": {
+    "projectName": "Cameroon – Aerial photography, LiDAR and orthophotos (Yaoundé & Douala)",
+    "clientName": "MINHDU – PVGFD (World Bank)",
+    "preparedBy": "Amit Epstein",
+    "projectDate": "2026-12-27",
+    "currency": "USD",
+    "description": "IFB No. 0143/E/2/AOIO/MINHDU/PVGFD/CSPM/CCCM-SPI/2026, as amended by Addendum 01 (21 Dec 2026). 12,630 km² + 2 km buffer (≈13,690 km² flown); 7 months; bids due 20 Jan 2027 13:00.",
+    "budgetNotes": "Cost estimate of 27 Dec 2026. 350 flight hours at $1,200/h; mobilisation from Ghana. Other rates are assumptions to replace with Ofek's costing. Risk factors set to 1.00; contingency 10% and margin 10% as in the cost sheet. Units: km² lines use 'Units' (quantity = km²); lump sums and points use 'Each'. Taxes not included."
+  },
+  "assumptions": {
+    "riskLow": "1.00",
+    "riskMedium": "1.00",
+    "riskHigh": "1.00",
+    "riskCritical": "1.00",
+    "contingency": "10",
+    "profitMargin": "10"
+  },
+  "budgetMeta": {
+    "revenueValue": "0"
+  },
+  "timelineMeta": {
+    "projectStart": "",
+    "projectEnd": ""
+  },
+  "items": [
+    {
+      "id": 0,
+      "type": "headline",
+      "title": "Mobilisation, permits and insurance",
+      "level": 1
+    },
+    {
+      "id": 1,
+      "type": "line",
+      "wbsCode": "1.1",
+      "category": "Travel",
+      "description": "Ferry flights Ghana ↔ Cameroon, round trip (Accra–Douala ≈ 1,100 km)",
+      "unit": "Hours",
+      "quantity": 10,
+      "unitCost": 1200,
+      "risk": "Medium",
+      "level": 2
+    },
+    {
+      "id": 2,
+      "type": "line",
+      "wbsCode": "1.2",
+      "category": "Services",
+      "description": "Aerial-work authorisation, defence clearance, ASECNA coordination (A26)",
+      "unit": "Each",
+      "quantity": 1,
+      "unitCost": 15000,
+      "risk": "Medium",
+      "level": 2
+    },
+    {
+      "id": 3,
+      "type": "line",
+      "wbsCode": "1.3",
+      "category": "Services",
+      "description": "Customs temporary admission: bond, agent, clearance (A27)",
+      "unit": "Each",
+      "quantity": 1,
+      "unitCost": 12000,
+      "risk": "Medium",
+      "level": 2
+    },
+    {
+      "id": 4,
+      "type": "line",
+      "wbsCode": "1.4",
+      "category": "Other",
+      "description": "Insurance: aviation 1 bn FCFA, professional 660 M FCFA, equipment 500 M FCFA, third party (CCAP 3.4)",
+      "unit": "Each",
+      "quantity": 1,
+      "unitCost": 35000,
+      "risk": "Medium",
+      "level": 2
+    },
+    {
+      "id": 5,
+      "type": "line",
+      "wbsCode": "1.5",
+      "category": "Services",
+      "description": "Airport handling, parking and landing fees",
+      "unit": "Months",
+      "quantity": 4,
+      "unitCost": 5000,
+      "risk": "Medium",
+      "level": 2
+    },
+    {
+      "id": 6,
+      "type": "line",
+      "wbsCode": "1.6",
+      "category": "Travel",
+      "description": "Crew accommodation and per diem in Cameroon (3 people × 110 days)",
+      "unit": "Days",
+      "quantity": 330,
+      "unitCost": 200,
+      "risk": "Medium",
+      "level": 2
+    },
+    {
+      "id": 7,
+      "type": "headline",
+      "title": "Flight acquisition – imagery and LiDAR",
+      "level": 1
+    },
+    {
+      "id": 8,
+      "type": "line",
+      "wbsCode": "2.1",
+      "category": "Equipment",
+      "description": "Survey flight hours, camera and LiDAR flown together (incl. calibration, transits, re-flights)",
+      "unit": "Hours",
+      "quantity": 350,
+      "unitCost": 1200,
+      "risk": "Medium",
+      "level": 2
+    },
+    {
+      "id": 9,
+      "type": "headline",
+      "title": "Ground control",
+      "level": 1
+    },
+    {
+      "id": 10,
+      "type": "line",
+      "wbsCode": "3.1",
+      "category": "Labor",
+      "description": "Ground control and stereo-preparation points, GNSS, tied to RGC ±5 cm",
+      "unit": "Each",
+      "quantity": 120,
+      "unitCost": 350,
+      "risk": "Medium",
+      "level": 2
+    },
+    {
+      "id": 11,
+      "type": "line",
+      "wbsCode": "3.2",
+      "category": "Testing",
+      "description": "Independent check points (≥ 30 per city per product, §14.1)",
+      "unit": "Each",
+      "quantity": 60,
+      "unitCost": 350,
+      "risk": "Medium",
+      "level": 2
+    },
+    {
+      "id": 12,
+      "type": "line",
+      "wbsCode": "3.3",
+      "category": "Equipment",
+      "description": "GNSS base stations and LiDAR calibration sites",
+      "unit": "Each",
+      "quantity": 1,
+      "unitCost": 8000,
+      "risk": "Medium",
+      "level": 2
+    },
+    {
+      "id": 13,
+      "type": "headline",
+      "title": "Processing",
+      "level": 1
+    },
+    {
+      "id": 14,
+      "type": "line",
+      "wbsCode": "4.1",
+      "category": "Labor",
+      "description": "Trajectory processing and aerotriangulation (per km², 13,690 km²)",
+      "unit": "Units",
+      "quantity": 13690,
+      "unitCost": 3,
+      "risk": "Medium",
+      "level": 2
+    },
+    {
+      "id": 15,
+      "type": "line",
+      "wbsCode": "4.2",
+      "category": "Labor",
+      "description": "LiDAR strip adjustment and detailed ASPRS classification (per km²)",
+      "unit": "Units",
+      "quantity": 13690,
+      "unitCost": 8,
+      "risk": "Medium",
+      "level": 2
+    },
+    {
+      "id": 16,
+      "type": "line",
+      "wbsCode": "4.3",
+      "category": "Labor",
+      "description": "LV3 images (natural colour + CIR) and raw LAS, sensitive sites blurred – in Cameroon (per km²)",
+      "unit": "Units",
+      "quantity": 13690,
+      "unitCost": 2,
+      "risk": "Medium",
+      "level": 2
+    },
+    {
+      "id": 17,
+      "type": "headline",
+      "title": "DTM and DSM production",
+      "level": 1
+    },
+    {
+      "id": 18,
+      "type": "line",
+      "wbsCode": "5.1",
+      "category": "Labor",
+      "description": "Hydrologically conditioned DTM, RMSE Z ≤ 10 cm (per km²)",
+      "unit": "Units",
+      "quantity": 13690,
+      "unitCost": 2.5,
+      "risk": "Medium",
+      "level": 2
+    },
+    {
+      "id": 19,
+      "type": "line",
+      "wbsCode": "5.2",
+      "category": "Labor",
+      "description": "DSM incl. building heights in urban areas (per km²)",
+      "unit": "Units",
+      "quantity": 13690,
+      "unitCost": 1,
+      "risk": "Medium",
+      "level": 2
+    },
+    {
+      "id": 20,
+      "type": "headline",
+      "title": "Orthophoto production",
+      "level": 1
+    },
+    {
+      "id": 21,
+      "type": "line",
+      "wbsCode": "6.1",
+      "category": "Labor",
+      "description": "10 cm orthophotos: orthorectification, mosaicking, colour balancing (per km²)",
+      "unit": "Units",
+      "quantity": 13690,
+      "unitCost": 5,
+      "risk": "Medium",
+      "level": 2
+    },
+    {
+      "id": 22,
+      "type": "headline",
+      "title": "Vector mapping (SHP, 2D)",
+      "level": 1
+    },
+    {
+      "id": 23,
+      "type": "line",
+      "wbsCode": "7.1",
+      "category": "Labor",
+      "description": "Urban mapping at 1:1,000 – roads, rail, vegetation, buildings with heights, hydrography, boundaries (per km², est. 600 km²)",
+      "unit": "Units",
+      "quantity": 600,
+      "unitCost": 500,
+      "risk": "Medium",
+      "level": 2
+    },
+    {
+      "id": 24,
+      "type": "line",
+      "wbsCode": "7.2",
+      "category": "Labor",
+      "description": "Rest of area at 1:10,000, BDINC standard, incl. contours and energy/telecom (per km²)",
+      "unit": "Units",
+      "quantity": 12030,
+      "unitCost": 20,
+      "risk": "Medium",
+      "level": 2
+    },
+    {
+      "id": 25,
+      "type": "line",
+      "wbsCode": "7.3",
+      "category": "Labor",
+      "description": "Catchments from LiDAR DTM (10 ha urban, 1 km² elsewhere)",
+      "unit": "Each",
+      "quantity": 1,
+      "unitCost": 6000,
+      "risk": "Medium",
+      "level": 2
+    },
+    {
+      "id": 26,
+      "type": "line",
+      "wbsCode": "7.4",
+      "category": "Labor",
+      "description": "Place names: integration of INC and commune data, spot checks",
+      "unit": "Each",
+      "quantity": 1,
+      "unitCost": 10000,
+      "risk": "Medium",
+      "level": 2
+    },
+    {
+      "id": 27,
+      "type": "headline",
+      "title": "Infrastructure and data",
+      "level": 1
+    },
+    {
+      "id": 28,
+      "type": "line",
+      "wbsCode": "8.1",
+      "category": "Equipment",
+      "description": "Tile server: 60 TB RAID 6, 2 CPUs, 128 GB RAM, 10 GbE, WMTS/WMS",
+      "unit": "Units",
+      "quantity": 1,
+      "unitCost": 25000,
+      "risk": "Medium",
+      "level": 2
+    },
+    {
+      "id": 29,
+      "type": "line",
+      "wbsCode": "8.2",
+      "category": "Services",
+      "description": "Data-centre hosting and maintenance in Cameroon until acceptance",
+      "unit": "Months",
+      "quantity": 6,
+      "unitCost": 1500,
+      "risk": "Medium",
+      "level": 2
+    },
+    {
+      "id": 30,
+      "type": "line",
+      "wbsCode": "8.3",
+      "category": "Equipment",
+      "description": "Local production site in Cameroon: workstations, secure storage",
+      "unit": "Each",
+      "quantity": 1,
+      "unitCost": 20000,
+      "risk": "Medium",
+      "level": 2
+    },
+    {
+      "id": 31,
+      "type": "line",
+      "wbsCode": "8.4",
+      "category": "Labor",
+      "description": "Local operators for production in Cameroon (2 × 6 months)",
+      "unit": "Months",
+      "quantity": 12,
+      "unitCost": 2500,
+      "risk": "Medium",
+      "level": 2
+    },
+    {
+      "id": 32,
+      "type": "line",
+      "wbsCode": "8.5",
+      "category": "Materials",
+      "description": "Storage media, backups and delivery copies",
+      "unit": "Each",
+      "quantity": 1,
+      "unitCost": 10000,
+      "risk": "Medium",
+      "level": 2
+    },
+    {
+      "id": 33,
+      "type": "headline",
+      "title": "Training",
+      "level": 1
+    },
+    {
+      "id": 34,
+      "type": "line",
+      "wbsCode": "9.1",
+      "category": "Training",
+      "description": "On-site training in Yaoundé (20 staff, 10 days): trainers' time and travel",
+      "unit": "Each",
+      "quantity": 1,
+      "unitCost": 15000,
+      "risk": "Medium",
+      "level": 2
+    },
+    {
+      "id": 35,
+      "type": "line",
+      "wbsCode": "9.2",
+      "category": "Training",
+      "description": "Training at Ofek's office (5 staff × 12 days): local transport and accommodation",
+      "unit": "Days",
+      "quantity": 60,
+      "unitCost": 200,
+      "risk": "Medium",
+      "level": 2
+    },
+    {
+      "id": 36,
+      "type": "line",
+      "wbsCode": "9.3",
+      "category": "Training",
+      "description": "Trainers' time at Ofek's office",
+      "unit": "Each",
+      "quantity": 1,
+      "unitCost": 8000,
+      "risk": "Medium",
+      "level": 2
+    },
+    {
+      "id": 37,
+      "type": "headline",
+      "title": "Project management, QA and administration",
+      "level": 1
+    },
+    {
+      "id": 38,
+      "type": "line",
+      "wbsCode": "10.1",
+      "category": "Labor",
+      "description": "Mission chief / project manager",
+      "unit": "Months",
+      "quantity": 7,
+      "unitCost": 12000,
+      "risk": "Medium",
+      "level": 2
+    },
+    {
+      "id": 39,
+      "type": "line",
+      "wbsCode": "10.2",
+      "category": "Testing",
+      "description": "QA/QC, reporting, acceptance support",
+      "unit": "Each",
+      "quantity": 1,
+      "unitCost": 25000,
+      "risk": "Medium",
+      "level": 2
+    },
+    {
+      "id": 40,
+      "type": "line",
+      "wbsCode": "10.3",
+      "category": "Other",
+      "description": "Bank guarantee fees (10% performance, 20% advance)",
+      "unit": "Each",
+      "quantity": 1,
+      "unitCost": 12000,
+      "risk": "Medium",
+      "level": 2
+    },
+    {
+      "id": 41,
+      "type": "line",
+      "wbsCode": "10.4",
+      "category": "Services",
+      "description": "Local partner, legal and administrative costs",
+      "unit": "Each",
+      "quantity": 1,
+      "unitCost": 40000,
+      "risk": "Medium",
+      "level": 2
+    }
+  ],
+  "budgetExtras": [],
+  "actuals": {},
+  "incomeMilestones": [],
+  "timelines": {},
+  "scheduleMilestones": [],
+  "itemCounter": 42
+}
