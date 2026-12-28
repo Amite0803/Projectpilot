@@ -52,7 +52,10 @@ Schedule (Gantt) tab:
 A Gantt chart built from your budget items, grouped by section headline or by budget
 category (switch with "Group by"). Blue bars are planned dates, green bars are actual dates
 (red when finished after plan; a bar with an actual start but no end runs to today), and a
-dark span shows each section/category. A red dashed line marks today. Zoom controls the width.
+dark span shows each section/category. A red dashed line marks today. "Timeline view (zoom)"
+switches the time scale between Days (one column per day, weekends shaded), Weeks (one column
+per week, labelled by its start date) and Months (best for long projects). The task names stay
+pinned on the left while you scroll the chart sideways.
 - Milestones: "+ Add Milestone" for key dates (diamonds on the chart, orange = open, green =
   done). Link one to a task and tick "follows task end" to keep it on that task's planned
   finish automatically.
@@ -95,6 +98,11 @@ the level of a row, so the number always follows the level.
   numbers after a change. A row can only go one level deeper than the row above it, and a line
   item cannot have children.
 - Use ▲ ▼ to move a row; moving a headline moves everything beneath it.
+- Each row has a "Responsible / Role" box after the description (the person or role in charge of
+  the task); headline rows have one too, for the phase or section owner. It is saved with the
+  project and included in the Excel "Pricing - Line Items" sheet.
+- When the table is wider than the window, a hint appears above it and you can scroll sideways
+  (drag the scroll bar under the table, Shift + mouse wheel, or swipe on a touch screen).
 - Headline subtotals roll up through all levels. The Budget tab shows the Level column and the
   same hierarchy with rolled-up Plan and Actual totals on each headline row. The Pricing Summary
   "Summary by Section" table lists every headline with its WBS number and level. Budget-only
@@ -108,8 +116,8 @@ Layout and design:
 The tool is a responsive web page: it adapts from phones to wide desktop screens. The tab bar
 stays pinned at the top while you scroll (it scrolls sideways on narrow screens; arrow keys
 switch tabs), and a key-figures strip under it always shows total price, planned budget, actual
-cost and net cash. On wide screens the Assumptions and Pricing Summary stay in view next to the
-line items. Wide tables scroll sideways inside their card instead of stretching the page. The
+cost and net cash. On wide screens a narrow, compact Assumptions and Pricing Summary panel stays in view
+next to a wide WBS line items table. Wide tables scroll sideways inside their card instead of stretching the page. The
 Pricing Summary tab adds a "how the price builds up" bar and a cost-by-category donut chart.
 It needs no internet connection and no server, and it prints cleanly (the tab bar, buttons and
 key-figures strip are hidden on paper).
@@ -128,6 +136,24 @@ to a blank slate: all items and category headlines are removed, Project Informat
 contingency, profit margin) are reset to their defaults. It asks for confirmation first
 and cannot be undone — save a project file beforehand if you want to keep a copy.
 
+Sharing a project via link:
+Click "Share Link" (top right), choose what to include, optionally set a password, press
+"Create link" and then "Copy link". Send the link by email or chat.
+- What to include: "Full project"; "Plan only" (costs and profit margin, but no actual costs or
+  received income); or "Schedule only" (no prices, margins, income or budget notes). Free text
+  such as task names and the project description is always included, so check it first.
+- The link is a snapshot. Later changes are not included; create a new link to share an update.
+- The project data is packed inside the link itself, after the "#", and is not uploaded to a
+  server. Without a password, anyone who has the link can read it, and it cannot be withdrawn.
+  With a password the data is encrypted (AES-256); send the password separately. It cannot be
+  recovered.
+- The recipient sees a banner and works on a separate copy that is not saved automatically. "Keep
+  as my project" saves it in their browser (their current project is downloaded as a backup
+  first); "Back to my own project" returns to theirs. To send changes back, they press "Share Link".
+- Links made from a local copy of index.html open the published web version, which must be the
+  same version or newer.
+- Large projects make long links. If an email or chat app cuts the link, send a project file.
+
 Sample file:
 "Sample - Kosovo Water Source Project.json" is a ready-made example, rebuilt from the
 attached Sample-pricing.xlsx workbook (Kosovo water source project). It shows 9 category
@@ -137,4 +163,4 @@ accommodation, Preparation/publication of reports, Training workshops, Administr
 expenses, Unexpected) with all of the original line items, quantities and unit costs.
 Open index.html and click "Load Project File" to try it.
 
-Nothing in this tool is sent to any server — everything runs locally in your browser.
+Nothing in this tool is sent to any server — everything runs locally in your browser. A share link carries your data only to the people and apps you send it through.

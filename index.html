@@ -213,14 +213,28 @@
     .items-table .variance-pos { color: #2F855A; }
     .items-table .variance-neg { color: var(--danger); }
 
-    .pricing-items-table th:nth-child(1), .pricing-items-table td:nth-child(1) { min-width: 80px; }
-    .pricing-items-table th:nth-child(2), .pricing-items-table td:nth-child(2) { min-width: 104px; }
-    .pricing-items-table th:nth-child(3), .pricing-items-table td:nth-child(3) { min-width: 135px; }
-    .pricing-items-table th:nth-child(5), .pricing-items-table td:nth-child(5) { min-width: 105px; }
-    .pricing-items-table th:nth-child(6), .pricing-items-table td:nth-child(6) { min-width: 65px; }
-    .pricing-items-table th:nth-child(7), .pricing-items-table td:nth-child(7) { min-width: 100px; }
-    .pricing-items-table th:nth-child(8), .pricing-items-table td:nth-child(8) { min-width: 160px; }
-
+    .pricing-items-table th, .pricing-items-table td { padding-left: 0.3rem; padding-right: 0.3rem; }
+    .pricing-items-table th:nth-child(1), .pricing-items-table td:nth-child(1) { min-width: 68px; }
+    .pricing-items-table th:nth-child(2), .pricing-items-table td:nth-child(2) { min-width: 82px; }
+    .pricing-items-table th:nth-child(3), .pricing-items-table td:nth-child(3) { min-width: 100px; }
+    .pricing-items-table th:nth-child(4), .pricing-items-table td:nth-child(4) { min-width: 200px; }
+    .pricing-items-table th:nth-child(5), .pricing-items-table td:nth-child(5) { min-width: 132px; }
+    .pricing-items-table th:nth-child(6), .pricing-items-table td:nth-child(6) { min-width: 84px; }
+    .pricing-items-table th:nth-child(7), .pricing-items-table td:nth-child(7) { min-width: 66px; }
+    .pricing-items-table th:nth-child(8), .pricing-items-table td:nth-child(8) { min-width: 78px; }
+    .pricing-items-table th:nth-child(9), .pricing-items-table td:nth-child(9) { min-width: 118px; }
+    .pricing-items-table input[type="number"] { min-width: 0; }
+    .pricing-items-table textarea { min-width: 180px; }
+    .table-scroll { overflow-x: auto; scrollbar-width: auto; scrollbar-color: #9DB2D1 #E9EEF6; padding-bottom: 2px; }
+    .table-scroll::-webkit-scrollbar { height: 12px; }
+    .table-scroll::-webkit-scrollbar-track { background: #E9EEF6; border-radius: 99px; }
+    .table-scroll::-webkit-scrollbar-thumb { background: #9DB2D1; border-radius: 99px; border: 2px solid #E9EEF6; }
+    .table-scroll::-webkit-scrollbar-thumb:hover { background: #6F8CB8; }
+    .scroll-hint { display: none; align-items: center; gap: 0.4rem; font-size: 0.76rem; color: var(--text-secondary); margin: 0 0 0.45rem; }
+    .scroll-hint.show { display: flex; }
+    .pricing-items-table .mv-btn { padding: 0.28rem 0.32rem; margin-right: 0.08rem; }
+    .pricing-items-table .delete-btn { padding: 0.28rem 0.5rem; }
+    .pricing-items-table .risk-cell select { min-width: 64px; }
     .wbs-code { font-family: var(--font-mono); font-weight: 650; font-size: 0.8rem; color: var(--primary-dark); white-space: nowrap; display: inline-block; }
     .lvl-ctl { display: flex; align-items: center; gap: 0.2rem; }
     .lvl-ctl button { border: 1px solid #D9E1EE; background: #fff; border-radius: 6px; cursor: pointer; font-size: 0.6rem; padding: 0.25rem 0.32rem; color: var(--primary); }
@@ -361,9 +375,37 @@
     .as-options label { display: flex; align-items: center; gap: 0.55rem; cursor: pointer; }
     .as-options input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--primary); flex: 0 0 auto; }
 
+    /* ============ Share via link ============ */
+    .share-banner { display: none; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.7rem 1.25rem; background: #FFF8EE; border: 1px solid #FBDDB5; border-left: 5px solid var(--accent); border-radius: var(--radius); padding: 0.8rem 1.1rem; margin-bottom: 1rem; box-shadow: var(--shadow-sm); font-size: 0.88rem; color: #7C2D12; }
+    .share-banner > div:first-child { flex: 1 1 320px; min-width: 0; overflow-wrap: anywhere; }
+    .share-banner-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    body.shared-view .share-banner { display: flex; }
+    body.shared-view .hide-in-shared { display: none; }
+    .share-link-box { width: 100%; height: 84px; resize: vertical; font-family: var(--font-mono); font-size: 0.74rem; word-break: break-all; }
+    .form-error { color: #C53030; font-size: 0.84rem; margin-top: 0.5rem; min-height: 1.3em; }
+
+    .grid-pricing { grid-template-columns: minmax(0, 1fr) minmax(230px, 270px); gap: 1.1rem; }
+    .gantt-labels { box-shadow: 3px 0 5px -3px rgba(16,24,40,0.28); }
+
     /* ============ Responsive ============ */
     @media (min-width: 1101px) {
         .side-col { position: sticky; top: 4.6rem; align-self: start; max-height: calc(100vh - 5.4rem); overflow-y: auto; scrollbar-width: thin; padding-right: 2px; }
+        .side-col .card { padding: 0.75rem 0.85rem !important; margin-bottom: 0.8rem; border-radius: 12px; }
+        .side-col .card-header { margin-bottom: 0.6rem !important; padding-bottom: 0.45rem !important; }
+        .side-col .card-title { font-size: 0.95rem !important; }
+        .side-col h3 { font-size: 0.8rem !important; margin-bottom: 0.35rem !important; }
+        .side-col .assumptions-grid, .side-col .summary-grid { gap: 0.3rem; }
+        .side-col .assumption-item { padding: 0.28rem 0.5rem; border-radius: 8px; }
+        .side-col .assumption-label { font-size: 0.72rem; }
+        .side-col .assumption-input { width: 58px; padding: 0.2rem 0.3rem; font-size: 0.76rem; border-radius: 6px; }
+        .side-col .summary-item { padding: 0.38rem 0.55rem; font-size: 0.72rem; border-radius: 8px; border-left-width: 3px; gap: 0.4rem; }
+        .side-col .summary-value { font-size: 0.76rem; }
+        .side-col .summary-item.total { padding: 0.55rem 0.6rem; font-size: 0.74rem; }
+        .side-col .summary-item.total .summary-value { font-size: 0.95rem; }
+        .side-col .category-item { font-size: 0.72rem; padding: 0.3rem 0; }
+        .side-col .info-box { font-size: 0.7rem !important; padding: 0.5rem 0.6rem !important; margin-top: 0.6rem; }
+        .side-col .export-section { gap: 0.4rem; margin-top: 0.6rem; }
+        .side-col .export-section .btn { flex: 1 1 100%; padding: 0.4rem 0.6rem; font-size: 0.76rem; }
     }
     @media (max-width: 1100px) {
         .grid, .grid-equal { grid-template-columns: minmax(0, 1fr); }
@@ -409,7 +451,7 @@
     /* ============ Print ============ */
     @media print {
         body { background: #fff; padding: 0; }
-        .tabs, .header-actions, .export-section, .btn, .delete-btn, .key-strip, .info-btn, .mv-btn, .lvl-ctl button { display: none !important; }
+        .tabs, .header-actions, .export-section, .btn, .delete-btn, .key-strip, .info-btn, .mv-btn, .lvl-ctl button, .share-banner { display: none !important; }
         .header { background: none; color: #000; box-shadow: none; border: 1px solid #ccc; }
         .header::before, .header::after { display: none; }
         .header h1, .header h1 .tagline, .header .byline { color: #000; }
@@ -435,6 +477,7 @@
     <symbol id="i-down" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12l4 4 4-4"/></symbol>
     <symbol id="i-save" viewBox="0 0 24 24"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7M7 3v4a1 1 0 0 0 1 1h7"/></symbol>
     <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4M22 5h-4M4 17v2M5 18H3"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></symbol>
     <symbol id="i-folder" viewBox="0 0 24 24"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></symbol>
 </svg>
 <noscript><div style="max-width:640px; margin:2rem auto; padding:1rem 1.25rem; background:#fff; border-radius:12px; border:1px solid #E2E8F2;">ProjectPilot needs JavaScript enabled in your browser to work.</div></noscript>
@@ -455,10 +498,19 @@
         <div class="header-actions">
             <span class="save-indicator" role="status" aria-live="polite"><span class="save-dot" id="saveDot"></span><span id="saveText">Saved locally</span></span>
             <button class="btn btn-ghost btn-sm" onclick="exportProjectJSON()"><svg class="ico" aria-hidden="true"><use href="#i-save"/></svg>Save Project File As...</button>
-            <button class="btn btn-ghost btn-sm" onclick="document.getElementById('importFile').click()"><svg class="ico" aria-hidden="true"><use href="#i-folder"/></svg>Load Project File</button>
+            <button class="btn btn-ghost btn-sm" onclick="openShareModal()"><svg class="ico" aria-hidden="true"><use href="#i-share"/></svg>Share Link</button>
+            <button class="btn btn-ghost btn-sm hide-in-shared" onclick="document.getElementById('importFile').click()"><svg class="ico" aria-hidden="true"><use href="#i-folder"/></svg>Load Project File</button>
             <input type="file" id="importFile" accept=".json" style="display:none" onchange="importProjectJSON(event)">
         </div>
     </header>
+
+    <div class="share-banner" id="shareBanner" role="status">
+        <div><strong id="shareBannerTitle">Opening shared project…</strong><br><span id="shareBannerText"></span></div>
+        <div class="share-banner-actions">
+            <button class="btn btn-primary btn-sm" id="keepSharedBtn" onclick="keepSharedProject()" style="display:none;">Keep as my project</button>
+            <button class="btn btn-outline btn-sm" onclick="leaveSharedView()">Back to my own project</button>
+        </div>
+    </div>
 
     <nav class="tabs" role="tablist" aria-label="Sections">
         <button class="tab-btn active" role="tab" id="tabbtn-pricing" aria-selected="true" aria-controls="tab-pricing" data-tab="pricing" onclick="switchTab('pricing')"><svg class="ico" aria-hidden="true"><use href="#i-tag"/></svg><span>Pricing &amp; Planned Budget</span></button>
@@ -526,7 +578,7 @@
             </div>
         </div>
 
-        <div class="grid">
+        <div class="grid grid-pricing">
             <div>
                 <div class="card">
                     <div class="card-header">
@@ -541,11 +593,12 @@
                             <button class="btn btn-danger" onclick="clearAllItems()">🗑️ Clear All</button>
                         </div>
                     </div>
-                    <div style="overflow-x: auto;">
+                    <div class="scroll-hint" id="itemsScrollHint">⇆ The table is wider than the window. Scroll sideways (drag the bar below, use Shift + mouse wheel, or swipe) to see all columns.</div>
+                    <div class="table-scroll" id="itemsScroll">
                         <table class="items-table pricing-items-table">
                             <thead>
                                 <tr>
-                                    <th>WBS</th><th>Level</th><th>Category</th><th>Description</th>
+                                    <th>WBS</th><th>Level</th><th>Category</th><th>Description</th><th>Responsible / Role</th>
                                     <th>Unit</th><th>Qty</th><th>Unit Cost</th><th>Risk</th><th>Subtotal</th><th></th>
                                 </tr>
                             </thead>
@@ -795,12 +848,11 @@
                     </select>
                 </div>
                 <div class="form-group">
-                    <label class="form-label">Zoom</label>
-                    <select class="form-select" id="ganttZoom" onchange="renderSchedule()">
-                        <option value="0.6">Compact</option>
-                        <option value="1" selected>Normal</option>
-                        <option value="2">Wide</option>
-                        <option value="4">Extra wide</option>
+                    <label class="form-label">Timeline view (zoom)</label>
+                    <select class="form-select" id="ganttView" onchange="renderSchedule()" style="min-width:150px;">
+                        <option value="day">Days</option>
+                        <option value="week">Weeks</option>
+                        <option value="month" selected>Months</option>
                     </select>
                 </div>
                 <label style="display:flex; align-items:center; gap:0.4rem; font-size:0.9rem; padding-bottom:0.7rem;"><input type="checkbox" id="ganttShowActual" checked onchange="renderSchedule()"> Show actual bars</label>
@@ -1051,7 +1103,53 @@
         </div>
     </div>
 
-    <footer>ProjectPilot Offline Tool — all data is stored only in this browser (localStorage) and in any project files you save. Nothing is sent to a server. By Amit Epstein</footer>
+    <div class="modal-backdrop" id="shareModal" onclick="if(event.target===this) closeShareModal()">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="shareTitle" style="max-width:620px;">
+            <button class="modal-close" onclick="closeShareModal()" aria-label="Close">×</button>
+            <h2 id="shareTitle">Share this project via link</h2>
+            <p style="font-size:0.86rem; color:var(--text-secondary);">The link contains a snapshot of the project as it is now. Later changes are not included, so create a new link to share an update. The people you send it to open their own copy and cannot change yours.</p>
+            <div class="form-group" style="margin-top:1rem;">
+                <label class="form-label" for="shareScope">What to include</label>
+                <select class="form-select" id="shareScope" onchange="resetShareResult()">
+                    <option value="full">Full project (costs, profit margin, actuals and income)</option>
+                    <option value="plan">Plan only (costs and profit margin, no actuals or received income)</option>
+                    <option value="schedule">Schedule only (no prices, margins, income or budget notes)</option>
+                </select>
+            </div>
+            <div class="form-group" style="margin-top:0.8rem;">
+                <label class="form-label" for="sharePassword">Password (optional, at least 8 characters)</label>
+                <input type="password" class="form-input" id="sharePassword" autocomplete="new-password" oninput="resetShareResult()">
+            </div>
+            <div class="warn-box">Without a password, anyone who gets the link can see everything included in it, and a link cannot be withdrawn once sent. If you set a password, send it separately from the link. It cannot be recovered.</div>
+            <div class="form-error" id="shareError" role="alert"></div>
+            <div id="shareResult" style="display:none;">
+                <label class="form-label" for="shareLink">Link</label>
+                <textarea class="form-input share-link-box" id="shareLink" readonly onclick="this.select()"></textarea>
+                <p id="shareNote" role="status" style="font-size:0.8rem; color:var(--text-secondary); margin-top:0.35rem;"></p>
+            </div>
+            <div style="display:flex; gap:0.6rem; justify-content:flex-end; margin-top:1rem; flex-wrap:wrap;">
+                <button class="btn btn-outline" onclick="closeShareModal()">Close</button>
+                <button class="btn btn-primary" id="shareCreateBtn" onclick="createShareLink()">Create link</button>
+                <button class="btn btn-success" id="shareCopyBtn" onclick="copyShareLink()" style="display:none;">Copy link</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-backdrop" id="unlockModal">
+        <form class="modal" role="dialog" aria-modal="true" aria-labelledby="unlockTitle" style="max-width:440px;" onsubmit="event.preventDefault(); unlockSharedProject();">
+            <h2 id="unlockTitle">Password needed</h2>
+            <p style="font-size:0.86rem; color:var(--text-secondary); margin-bottom:0.8rem;">This shared project is protected. Ask the person who sent the link for the password.</p>
+            <label class="form-label" for="unlockPassword">Password</label>
+            <input type="password" class="form-input" id="unlockPassword" autocomplete="off">
+            <div class="form-error" id="unlockError" role="alert"></div>
+            <div style="display:flex; gap:0.6rem; justify-content:flex-end; margin-top:0.6rem; flex-wrap:wrap;">
+                <button type="button" class="btn btn-outline" onclick="leaveSharedView()">Cancel</button>
+                <button type="submit" class="btn btn-primary" id="unlockBtn">Open project</button>
+            </div>
+        </form>
+    </div>
+
+    <footer>ProjectPilot Offline Tool — all data is stored only in this browser (localStorage), in any project files you save and in any share links you create. Nothing is sent to a server. By Amit Epstein</footer>
 </div>
 
 <script src="xlsx.full.min.js"></script>
@@ -1064,6 +1162,7 @@ let timelines = {};      // { rowId: { planStart, planEnd, actStart, actEnd, pre
 let scheduleMilestones = []; // { id, name, date, taskId, follow, done }
 let itemCounter = 0;
 let saveTimer = null;
+let sharedView = false;     // true while a project opened from a share link is on screen (nothing is autosaved)
 
 const categories = ['Labor', 'Materials', 'Equipment', 'Services', 'Travel', 'Testing', 'Training', 'Other'];
 const units = ['Hours', 'Days', 'Units', 'Licenses', 'Months', 'Sessions', 'Each', 'Shift'];
@@ -1137,7 +1236,7 @@ function openInfoModal() {
     document.getElementById('infoModal').classList.add('open');
 }
 function closeInfoModal() { document.getElementById('infoModal').classList.remove('open'); }
-document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeInfoModal(); closeAutoSchedule(); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeInfoModal(); closeAutoSchedule(); closeShareModal(); } });
 document.querySelector('.tabs').addEventListener('keydown', e => {
     if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
     const btns = Array.from(document.querySelectorAll('.tab-btn'));
@@ -1161,6 +1260,7 @@ function switchTab(tab) {
     if (tab === 'budget') renderBudget();
     if (tab === 'income') renderIncomeTab();
     if (tab === 'schedule') renderSchedule();
+    if (tab === 'pricing') updateItemsScrollHint();
     if (tab === 'dashboard') renderDashboard();
 }
 
@@ -1169,20 +1269,20 @@ function initializeSampleData() {
     items = [];
     itemCounter = 0;
     const id = {};
-    const H = (title, level) => { items.push({ id: itemCounter++, type: 'headline', level, title }); };
-    const L = (key, level, category, description, unit, quantity, unitCost, risk) => {
+    const H = (title, level, responsible = '') => { items.push({ id: itemCounter++, type: 'headline', level, title, responsible }); };
+    const L = (key, level, category, description, unit, quantity, unitCost, risk, responsible = '') => {
         id[key] = itemCounter;
-        items.push({ id: itemCounter++, type: 'line', level, wbsCode: '', category, description, unit, quantity, unitCost, risk });
+        items.push({ id: itemCounter++, type: 'line', level, wbsCode: '', category, description, responsible, unit, quantity, unitCost, risk });
     };
     H('Initial Phase', 1);
-    L('pm', 2, 'Labor', 'Project Manager', 'Hours', 160, 150, 'Low');
+    L('pm', 2, 'Labor', 'Project Manager', 'Hours', 160, 150, 'Low', 'Project Manager');
     H('Project Main Phase', 1);
     H('Development', 2);
-    L('dev', 3, 'Labor', 'Senior Developer', 'Hours', 320, 125, 'Medium');
+    L('dev', 3, 'Labor', 'Senior Developer', 'Hours', 320, 125, 'Medium', 'Technical Lead');
     H('Infrastructure', 2);
-    L('hw', 3, 'Materials', 'Server Hardware', 'Units', 5, 2500, 'Medium');
+    L('hw', 3, 'Materials', 'Server Hardware', 'Units', 5, 2500, 'Medium', 'Infrastructure Engineer');
     H('Final Phase', 1);
-    L('cloud', 2, 'Services', 'Cloud Services', 'Months', 12, 800, 'Low');
+    L('cloud', 2, 'Services', 'Cloud Services', 'Months', 12, 800, 'Low', 'Operations');
     document.getElementById('revenueValue').value = 200000;
 
     actuals = {};
@@ -1312,7 +1412,7 @@ function addItem() {
     normalizeLevels();
     const last = items[items.length - 1];
     const level = !last ? 1 : Math.min(MAX_LEVEL, last.type === 'headline' ? last.level + 1 : last.level);
-    items.push({ id: itemCounter++, type: 'line', level, wbsCode: '', category: 'Labor', description: '', unit: 'Hours', quantity: 0, unitCost: 0, risk: 'Medium' });
+    items.push({ id: itemCounter++, type: 'line', level, wbsCode: '', category: 'Labor', description: '', responsible: '', unit: 'Hours', quantity: 0, unitCost: 0, risk: 'Medium' });
     renderItems();
     calculate();
 }
@@ -1326,7 +1426,7 @@ function addHeadline(kind) {
         const maxL = !last ? 1 : Math.min(MAX_LEVEL, last.type === 'headline' ? last.level + 1 : last.level);
         level = Math.min(maxL, lastH ? lastH.level + 1 : 1);
     }
-    items.push({ id: itemCounter++, type: 'headline', level, title: kind === 'sub' ? 'New Subcategory' : 'New Section' });
+    items.push({ id: itemCounter++, type: 'headline', level, title: kind === 'sub' ? 'New Subcategory' : 'New Section', responsible: '' });
     renderItems();
     calculate();
 }
@@ -1378,9 +1478,22 @@ function updateHeadline(id, value) {
     scheduleSave();
 }
 
+function updateHeadlineResponsible(id, value) {
+    const item = items.find(i => i.id === id);
+    if (!item) return;
+    item.responsible = value;
+    scheduleSave();
+}
+
+function updateItemsScrollHint() {
+    const w = document.getElementById('itemsScroll'), h = document.getElementById('itemsScrollHint');
+    if (w && h) h.classList.toggle('show', w.clientWidth > 0 && w.scrollWidth > w.clientWidth + 2);
+}
+window.addEventListener('resize', updateItemsScrollHint);
+
 function descRows(text) {
     if (!text) return 1;
-    return Math.min(4, Math.max(1, Math.ceil(text.length / 26)));
+    return Math.min(4, Math.max(1, Math.ceil(text.length / 34)));
 }
 
 function groupSubtotal(headlineIdx) {
@@ -1407,9 +1520,11 @@ function renderItems() {
             tr.innerHTML = `
                 ${codeCell}
                 <td>${lvlControl(item)}</td>
-                <td colspan="6" style="padding-left:${0.5 + (item.level - 1) * 1.1}rem">
+                <td colspan="2" style="padding-left:${0.5 + (item.level - 1) * 1.1}rem">
                     <input type="text" class="headline-input" value="${escapeAttr(item.title)}" onchange="updateHeadline(${item.id}, this.value)" placeholder="${item.level === 1 ? 'Headline, e.g. Initial Phase' : 'Subcategory name'}">
                 </td>
+                <td><input type="text" value="${escapeAttr(item.responsible || '')}" placeholder="Person / role" onchange="updateHeadlineResponsible(${item.id}, this.value)"></td>
+                <td colspan="4"></td>
                 <td class="calc-cell">${formatCurrency(subtotal)}</td>
                 ${actions}
             `;
@@ -1430,6 +1545,7 @@ function renderItems() {
                 </select>
             </td>
             <td><textarea rows="${descRows(item.description)}" onchange="updateItem(${item.id}, 'description', this.value)" placeholder="Item description">${escapeHtml(item.description)}</textarea></td>
+            <td><input type="text" value="${escapeAttr(item.responsible || '')}" placeholder="Person / role" onchange="updateItem(${item.id}, 'responsible', this.value)"></td>
             <td>
                 <select onchange="updateItem(${item.id}, 'unit', this.value)">
                     ${units.map(u => `<option value="${u}" ${item.unit === u ? 'selected' : ''}>${u}</option>`).join('')}
@@ -1448,6 +1564,7 @@ function renderItems() {
         `;
         tbody.appendChild(row);
     });
+    updateItemsScrollHint();
 }
 
 function getRiskFactor(riskLevel) {
@@ -1527,7 +1644,7 @@ function renderCategoryBreakdown(containerId, categoryTotals, total) {
         el.innerHTML = `
             <div style="flex:1;">
                 <div style="display:flex; justify-content:space-between; margin-bottom:0.25rem;">
-                    <span style="font-weight:500;">${category}</span>
+                    <span style="font-weight:500;">${escapeHtml(category)}</span>
                     <span style="font-family:var(--font-num); font-weight:600;">${formatCurrency(amount)}</span>
                 </div>
                 <div class="category-bar-track"><div class="category-bar" style="width:${Math.min(percentage,100)}%;"></div></div>
@@ -1806,7 +1923,7 @@ function renderBudget() {
             el.innerHTML = `
                 <div style="flex:1;">
                     <div style="display:flex; justify-content:space-between; margin-bottom:0.25rem;">
-                        <span style="font-weight:500;">${cat}</span>
+                        <span style="font-weight:500;">${escapeHtml(cat)}</span>
                         <span style="font-family:var(--font-num); font-weight:600;">${formatCurrency(actual)} / ${formatCurrency(plan)} (${pct.toFixed(0)}%)</span>
                     </div>
                     <div class="category-bar-track"><div class="category-bar ${over ? 'over' : ''}" style="width:${Math.min(pct,100)}%;"></div></div>
@@ -1978,7 +2095,7 @@ function renderPlanActualCategoryBars(containerId, catTotals) {
         el.innerHTML = `
             <div style="flex:1;">
                 <div style="display:flex; justify-content:space-between; margin-bottom:0.25rem;">
-                    <span style="font-weight:500;">${cat}</span>
+                    <span style="font-weight:500;">${escapeHtml(cat)}</span>
                     <span style="font-family:var(--font-num); font-weight:600;" class="${variance >= 0 ? 'variance-pos' : 'variance-neg'}">${formatCurrency(variance)} variance</span>
                 </div>
                 <div class="category-bar-track"><div class="category-bar ${over ? 'over' : ''}" style="width:${Math.min(pct,100)}%;"></div></div>
@@ -2731,11 +2848,13 @@ function updateScheduleMilestone(id, field, value) {
     scheduleSave();
 }
 
+function weekStartMs(ms) { const d = new Date(ms).getUTCDay(); return ms - ((d + 6) % 7) * DAY_MS; }
+
 function drawGantt(ctx) {
     const el = document.getElementById('ganttChart');
     if (!el) return;
     const groupBy = document.getElementById('ganttGroupBy').value;
-    const zoom = parseFloat(document.getElementById('ganttZoom').value) || 1;
+    const view = (document.getElementById('ganttView') || {}).value || 'month';
     const showActual = document.getElementById('ganttShowActual').checked;
 
     const secMap = sectionMapByRow();
@@ -2755,17 +2874,24 @@ function drawGantt(ctx) {
     });
     msList.forEach(x => { const t = parseISO(x.date); if (t !== null) stamps.push(t); });
     if (!stamps.length) {
-        el.innerHTML = '<p style="color:var(--text-secondary); font-size:0.9rem;">No dates yet. Enter planned start/end dates in the table below (or on the Budget tab) and the Gantt chart will appear here.</p>';
+        el.innerHTML = '<p style="color:var(--text-secondary); font-size:0.9rem; padding:0.9rem;">No dates yet. Enter planned start/end dates in the table below (or on the Budget tab) and the Gantt chart will appear here.</p>';
         return;
     }
 
-    const minD = new Date(Math.min(...stamps)), maxD = new Date(Math.max(...stamps));
-    const t0 = Date.UTC(minD.getUTCFullYear(), minD.getUTCMonth(), 1);
-    const t1 = Date.UTC(maxD.getUTCFullYear(), maxD.getUTCMonth() + 1, 0);
+    const minMs = Math.min(...stamps), maxMs = Math.max(...stamps);
+    const minD = new Date(minMs), maxD = new Date(maxMs);
+    let t0, t1;
+    if (view === 'day') { t0 = minMs - DAY_MS; t1 = maxMs + 2 * DAY_MS; }
+    else if (view === 'week') { t0 = weekStartMs(minMs); t1 = weekStartMs(maxMs) + 6 * DAY_MS; }
+    else { t0 = Date.UTC(minD.getUTCFullYear(), minD.getUTCMonth(), 1); t1 = Date.UTC(maxD.getUTCFullYear(), maxD.getUTCMonth() + 1, 0); }
     const totalDays = Math.round((t1 - t0) / DAY_MS) + 1;
-    const labelW = 290, headH = 34, rowH = 28, chartW = Math.max(600, 1000 * zoom);
+
+    const labelW = 290, headH = 46, rowH = 28;
+    const basePx = { day: 22, week: 7, month: 2.4 }[view] || 2.4;
+    let chartW = Math.max(600, totalDays * basePx), capped = false;
+    if (chartW > 24000) { chartW = 24000; capped = true; }
     const pxDay = chartW / totalDays;
-    const X = ms => labelW + ((ms - t0) / DAY_MS) * pxDay;
+    const X = ms => ((ms - t0) / DAY_MS) * pxDay;
 
     const lay = [];
     let y = headH;
@@ -2777,57 +2903,97 @@ function drawGantt(ctx) {
         lay.push({ kind: 'group', y, g }); y += rowH;
         g.rows.forEach(r => { lay.push({ kind: 'task', y, r }); y += rowH; });
     });
-    const H = y + 8, W = labelW + chartW + 16;
+    const H = y + 8;
 
-    let svg = `<defs>
+    const defs = `<defs>
         <marker id="arrOk" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#718096"/></marker>
         <marker id="arrBad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#E53E3E"/></marker>
     </defs>`;
 
+    let bg = '', lab = `<rect x="0" y="0" width="${labelW}" height="${H}" fill="#fff"/><rect x="0" y="0" width="${labelW}" height="${headH}" fill="#EDF2F7"/><text x="10" y="${headH - 14}" font-size="11" font-weight="700" fill="#4A5568">TASK / SECTION</text>`;
     lay.forEach((L, i) => {
-        if (L.kind === 'task' && i % 2 === 0) svg += `<rect x="0" y="${L.y}" width="${W}" height="${rowH}" fill="rgba(0,0,0,0.025)"/>`;
-        if (L.kind === 'group') svg += `<rect x="0" y="${L.y}" width="${W}" height="${rowH}" fill="rgba(44,82,130,0.09)"/>`;
-        if (L.kind === 'msHead') svg += `<rect x="0" y="${L.y}" width="${W}" height="${rowH}" fill="rgba(237,137,54,0.12)"/>`;
+        let fill = null;
+        if (L.kind === 'task' && i % 2 === 0) fill = 'rgba(0,0,0,0.025)';
+        if (L.kind === 'group') fill = 'rgba(44,82,130,0.09)';
+        if (L.kind === 'msHead') fill = 'rgba(237,137,54,0.12)';
+        if (fill) {
+            bg += `<rect x="0" y="${L.y}" width="${chartW}" height="${rowH}" fill="${fill}"/>`;
+            lab += `<rect x="0" y="${L.y}" width="${labelW}" height="${rowH}" fill="${fill}"/>`;
+        }
     });
 
-    svg += `<rect x="0" y="0" width="${W}" height="${headH}" fill="#EDF2F7"/>`;
-    const monthPx = pxDay * 30;
-    const everyN = Math.max(1, Math.ceil(46 / monthPx));
-    let cur = new Date(t0), mi = 0;
-    while (cur.getTime() <= t1) {
-        const x = X(cur.getTime());
-        svg += `<line x1="${x.toFixed(1)}" y1="0" x2="${x.toFixed(1)}" y2="${H}" stroke="var(--border)" stroke-width="1"/>`;
-        if (mi % everyN === 0) svg += `<text x="${(x + 4).toFixed(1)}" y="21" font-size="11" font-weight="600" fill="var(--text-secondary)">${MONTH_NAMES[cur.getUTCMonth()]} ${String(cur.getUTCFullYear()).slice(2)}</text>`;
-        cur = new Date(Date.UTC(cur.getUTCFullYear(), cur.getUTCMonth() + 1, 1));
-        mi++;
+    // ---- timeline header (two tiers) and grid lines, depending on the view ----
+    let head = `<rect x="0" y="0" width="${chartW}" height="${headH}" fill="#EDF2F7"/>`;
+    let grid = '', weekend = '';
+    const tText = (x, yy, t, size, weight, anchor) => `<text x="${x.toFixed(1)}" y="${yy}" font-size="${size}" font-weight="${weight}" ${anchor ? `text-anchor="${anchor}"` : ''} fill="var(--text-secondary)">${t}</text>`;
+    const vline = (x, color) => `<line x1="${x.toFixed(1)}" y1="${headH - 22}" x2="${x.toFixed(1)}" y2="${H}" stroke="${color || 'var(--border)'}" stroke-width="1"/>`;
+
+    if (view === 'month') {
+        let c = new Date(t0);
+        while (c.getTime() <= t1) {
+            const x = X(c.getTime());
+            grid += vline(x);
+            head += tText(x + 4, 38, MONTH_NAMES[c.getUTCMonth()], 11, 600);
+            c = new Date(Date.UTC(c.getUTCFullYear(), c.getUTCMonth() + 1, 1));
+        }
+        for (let yr = new Date(t0).getUTCFullYear(); yr <= new Date(t1).getUTCFullYear(); yr++) {
+            const x = X(Math.max(t0, Date.UTC(yr, 0, 1)));
+            head += `<line x1="${x.toFixed(1)}" y1="0" x2="${x.toFixed(1)}" y2="${headH}" stroke="#CBD5E0" stroke-width="1"/>` + tText(x + 4, 15, yr, 11, 700);
+        }
+    } else {
+        if (view === 'week') {
+            for (let t = t0; t <= t1; t += 7 * DAY_MS) {
+                const x = X(t), d = new Date(t);
+                grid += vline(x);
+                head += tText(x + 3, 38, `${d.getUTCDate()} ${MONTH_NAMES[d.getUTCMonth()]}`, 10, 600);
+            }
+        } else {
+            const initials = 'SMTWTFS';
+            for (let t = t0; t <= t1; t += DAY_MS) {
+                const x = X(t), d = new Date(t), wd = d.getUTCDay();
+                if (wd === 0 || wd === 6) weekend += `<rect x="${x.toFixed(1)}" y="${headH}" width="${pxDay.toFixed(1)}" height="${H - headH}" fill="rgba(113,128,150,0.09)"/>`;
+                grid += vline(x, wd === 1 ? '#CBD5E0' : '#EDF1F7');
+                head += tText(x + pxDay / 2, 31, initials[wd], 8.5, 500, 'middle') + tText(x + pxDay / 2, 42, d.getUTCDate(), 10, 600, 'middle');
+            }
+        }
+        let c = new Date(Date.UTC(new Date(t0).getUTCFullYear(), new Date(t0).getUTCMonth(), 1));
+        while (c.getTime() <= t1) {
+            const x = X(Math.max(t0, c.getTime()));
+            const next = new Date(Date.UTC(c.getUTCFullYear(), c.getUTCMonth() + 1, 1));
+            const room = X(Math.min(t1 + DAY_MS, next.getTime())) - x;
+            head += `<line x1="${x.toFixed(1)}" y1="0" x2="${x.toFixed(1)}" y2="${headH}" stroke="#CBD5E0" stroke-width="1"/>`;
+            if (room >= 64) head += tText(x + 4, 15, `${MONTH_NAMES[c.getUTCMonth()]} ${c.getUTCFullYear()}`, 11, 700);
+            c = next;
+        }
     }
-    svg += `<line x1="${labelW}" y1="0" x2="${labelW}" y2="${H}" stroke="var(--text-secondary)" stroke-width="1"/>`;
 
     const todayMs = parseISO(todayISO());
+    let todayMark = '';
     if (todayMs >= t0 && todayMs <= t1) {
         const tx = X(todayMs) + pxDay / 2;
-        svg += `<line x1="${tx.toFixed(1)}" y1="${headH - 6}" x2="${tx.toFixed(1)}" y2="${H}" stroke="#E53E3E" stroke-width="1.4" stroke-dasharray="4,3"/>`;
-        svg += `<text x="${(tx + 3).toFixed(1)}" y="${headH - 8}" font-size="9" fill="#E53E3E">Today</text>`;
+        todayMark = `<line x1="${tx.toFixed(1)}" y1="${headH - 4}" x2="${tx.toFixed(1)}" y2="${H}" stroke="#E53E3E" stroke-width="1.4" stroke-dasharray="4,3"/><text x="${(tx + 3).toFixed(1)}" y="${headH - 6}" font-size="9" fill="#E53E3E">Today</text>`;
     }
 
+    // ---- rows: labels go to the pinned label panel, bars/markers to the chart ----
+    let svg = '';
     const pos = {};
     lay.forEach(L => {
         if (L.kind === 'msHead') {
-            svg += `<text x="8" y="${L.y + 18}" font-size="11.5" font-weight="700" fill="#7C2D12">◆ MILESTONES</text>`;
+            lab += `<text x="8" y="${L.y + 18}" font-size="11.5" font-weight="700" fill="#7C2D12">◆ MILESTONES</text>`;
         } else if (L.kind === 'ms') {
             const { m, date } = L.x;
             const t = parseISO(date);
-            svg += `<text x="18" y="${L.y + 18}" font-size="11" fill="var(--text-primary)"><title>${escapeHtml(m.name)}</title>${escapeHtml(shortLabel(m.name || '(unnamed milestone)', 38))}</text>`;
+            lab += `<text x="18" y="${L.y + 18}" font-size="11" fill="var(--text-primary)"><title>${escapeHtml(m.name)}</title>${escapeHtml(shortLabel(m.name || '(unnamed milestone)', 38))}</text>`;
             if (t !== null) {
                 const mx = X(t) + pxDay / 2, my = L.y + rowH / 2;
                 const fill = m.done ? '#38A169' : '#ED8936';
                 svg += `<polygon points="${mx - 7},${my} ${mx},${my - 8} ${mx + 7},${my} ${mx},${my + 8}" fill="${fill}" stroke="#1A202C" stroke-width="1"><title>${escapeHtml(m.name)} — ${date}${m.done ? ' (done)' : ''}</title></polygon>`;
                 svg += `<text x="${(mx + 11).toFixed(1)}" y="${my + 4}" font-size="10" fill="var(--text-secondary)">${date}</text>`;
             } else {
-                svg += `<text x="${labelW + 8}" y="${L.y + 18}" font-size="10" fill="var(--text-secondary)">no date</text>`;
+                svg += `<text x="8" y="${L.y + 18}" font-size="10" fill="var(--text-secondary)">no date</text>`;
             }
         } else if (L.kind === 'group') {
-            svg += `<text x="8" y="${L.y + 18}" font-size="11.5" font-weight="700" fill="var(--primary-dark)"><title>${escapeHtml(L.g.title)}</title>${escapeHtml(shortLabel(L.g.title, 40))}</text>`;
+            lab += `<text x="8" y="${L.y + 18}" font-size="11.5" font-weight="700" fill="var(--primary-dark)"><title>${escapeHtml(L.g.title)}</title>${escapeHtml(shortLabel(L.g.title, 40))}</text>`;
             let gs = null, ge = null;
             L.g.rows.forEach(r => { const p = ctx.planRange(r.id); if (p) { gs = gs === null ? p.s : Math.min(gs, p.s); ge = ge === null ? p.e : Math.max(ge, p.e); } });
             if (gs !== null) {
@@ -2838,14 +3004,14 @@ function drawGantt(ctx) {
         } else if (L.kind === 'task') {
             const r = L.r;
             const p = ctx.planRange(r.id), a = ctx.actRange(r.id);
-            svg += `<text x="22" y="${L.y + 18}" font-size="11" fill="var(--text-primary)"><title>${escapeHtml(rowLabel(r))}</title>${escapeHtml(shortLabel(rowLabel(r), 40))}</text>`;
+            lab += `<text x="22" y="${L.y + 18}" font-size="11" fill="var(--text-primary)"><title>${escapeHtml(rowLabel(r))}</title>${escapeHtml(shortLabel(rowLabel(r), 40))}</text>`;
             if (p) {
                 const xs = X(p.s), xe = X(p.e + DAY_MS);
                 const days = Math.round((p.e - p.s) / DAY_MS) + 1;
                 svg += `<rect x="${xs.toFixed(1)}" y="${L.y + 4}" width="${Math.max(3, xe - xs).toFixed(1)}" height="11" rx="3" fill="#2C5282" opacity="0.9"><title>${escapeHtml(rowLabel(r))}\nPlanned: ${isoOf(p.s)} → ${isoOf(p.e)} (${days} days)\nPlan cost: ${formatCurrency(r.planTotal)}</title></rect>`;
                 pos[String(r.id)] = { xs, xe, y: L.y + 9.5 };
             } else {
-                svg += `<text x="${labelW + 8}" y="${L.y + 18}" font-size="10" fill="var(--text-secondary)">no planned dates</text>`;
+                svg += `<text x="8" y="${L.y + 18}" font-size="10" fill="var(--text-secondary)">no planned dates</text>`;
             }
             if (showActual && a) {
                 const xs = X(a.s), xe = X(a.e + DAY_MS);
@@ -2869,7 +3035,11 @@ function drawGantt(ctx) {
         });
     });
 
-    el.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="max-width:none; display:block;">${svg}</svg>`;
+    const note = capped ? `<div style="position:sticky; left:0; width:min(560px, 90vw); padding:0.35rem 0.7rem; font-size:0.78rem; color:#7C2D12; background:#FFF8EE;">Very long project: the day view is scaled down to fit. Use Weeks or Months for a clearer picture.</div>` : '';
+    el.innerHTML = `${note}<div style="display:flex; width:${labelW + chartW}px;">
+        <svg class="gantt-labels" xmlns="http://www.w3.org/2000/svg" width="${labelW}" height="${H}" viewBox="0 0 ${labelW} ${H}" style="position:sticky; left:0; z-index:2; flex:0 0 ${labelW}px; display:block;">${lab}</svg>
+        <svg xmlns="http://www.w3.org/2000/svg" width="${chartW}" height="${H}" viewBox="0 0 ${chartW} ${H}" style="flex:0 0 ${chartW}px; max-width:none; display:block;">${defs}${bg}${weekend}${grid}${head}${todayMark}${svg}</svg>
+    </div>`;
 }
 
 function renderMilestonesTable(ctx) {
@@ -2950,13 +3120,18 @@ function renderSchedule() {
 function scheduleSave() {
     const dot = document.getElementById('saveDot');
     const text = document.getElementById('saveText');
+    if (sharedView) {
+        if (dot) dot.style.background = '#ED8936';
+        if (text) text.textContent = 'Shared copy, not saved';
+        return;
+    }
     if (dot) dot.style.background = '#ED8936';
     if (text) text.textContent = 'Saving…';
     clearTimeout(saveTimer);
     saveTimer = setTimeout(() => {
-        saveToLocalStorage();
-        if (dot) dot.style.background = '#38A169';
-        if (text) text.textContent = 'Saved locally';
+        const ok = saveToLocalStorage();
+        if (dot) dot.style.background = ok ? '#38A169' : '#E53E3E';
+        if (text) text.textContent = ok ? 'Saved locally' : 'Could not save in this browser';
     }, 500);
 }
 
@@ -3036,10 +3211,13 @@ function applyState(state) {
 }
 
 function saveToLocalStorage() {
+    if (sharedView) return false; // never overwrite the visitor's own project with a shared one
     try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(collectState()));
+        return true;
     } catch (e) {
         console.warn('Could not save to localStorage', e);
+        return false;
     }
 }
 
@@ -3095,7 +3273,7 @@ function importProjectJSON(event) {
     const reader = new FileReader();
     reader.onload = e => {
         try {
-            const state = JSON.parse(e.target.result);
+            const state = sanitizeState(JSON.parse(e.target.result));
             applyState(state);
             scheduleSave();
         } catch (err) {
@@ -3104,6 +3282,317 @@ function importProjectJSON(event) {
     };
     reader.readAsText(file);
     event.target.value = '';
+}
+
+// ---------------- Checking project data that comes from outside ----------------
+// Files and links can come from other people, so rebuild the project from known fields with
+// safe types. Ids, numbers and dates are written into the page's HTML and must not carry markup.
+function sanitizeState(raw) {
+    const isObj = o => !!o && typeof o === 'object' && !Array.isArray(o);
+    if (!isObj(raw) || !Array.isArray(raw.items)) throw new Error('Not a ProjectPilot project');
+    const obj = o => isObj(o) ? o : {};
+    const own = (o, k) => isObj(o) && Object.prototype.hasOwnProperty.call(o, k) ? o[k] : undefined;
+    const list = a => (Array.isArray(a) ? a : []).filter(isObj).slice(0, 5000);
+    const text = v => (typeof v === 'string' || typeof v === 'number') ? String(v).slice(0, 20000) : '';
+    const num = v => { const n = parseFloat(v); return Number.isFinite(n) ? n : 0; };
+    const numOr = (v, d) => { const n = parseFloat(v); return Number.isFinite(n) ? n : d; };
+    const date = v => {
+        const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(text(v));
+        return m && +m[1] >= 1900 && +m[1] <= 2200 && +m[2] >= 1 && +m[2] <= 12 && +m[3] >= 1 && +m[3] <= 31 ? m[0] : '';
+    };
+    const label = (v, d) => { const s = text(v); return s && !(s in {}) ? s : d; };
+    const pick = (v, allowed, d) => allowed.includes(v) ? v : d;
+
+    const srcItems = list(raw.items), srcExtras = list(raw.budgetExtras);
+    const srcIncome = list(raw.incomeMilestones), srcMs = list(raw.scheduleMilestones);
+    let next = Math.max(0, Math.floor(num(raw.itemCounter)));
+    if (next > 1e12) next = 0;
+    [...srcItems, ...srcExtras, ...srcIncome, ...srcMs].forEach(o => {
+        const m = /^(?:[A-Za-z]+_)?(\d{1,12})$/.exec(text(o.id));
+        if (m) next = Math.max(next, +m[1] + 1);
+    });
+
+    const used = new Set(), idMap = new Map();
+    const itemId = old => {
+        const s = text(old);
+        const id = /^\d{1,12}$/.test(s) && !used.has(String(+s)) ? +s : next++;
+        used.add(String(id));
+        if (s && !idMap.has(s)) idMap.set(s, id);
+        return id;
+    };
+    const prefixedId = (old, prefix) => {
+        const s = text(old);
+        const id = /^[A-Za-z]+_\d{1,12}$/.test(s) && !used.has(s) ? s : prefix + (next++);
+        used.add(id);
+        if (s && !idMap.has(s)) idMap.set(s, id);
+        return id;
+    };
+    const ref = v => { const s = text(v); return idMap.has(s) ? String(idMap.get(s)) : ''; };
+
+    const outItems = srcItems.map(i => {
+        const base = { id: itemId(i.id), type: i.type === 'headline' ? 'headline' : 'line', level: Math.floor(num(i.level)) || undefined, responsible: text(i.responsible) };
+        if (base.type === 'headline') return { ...base, title: text(i.title) };
+        return { ...base, wbsCode: text(i.wbsCode), category: label(i.category, 'Other'), description: text(i.description), unit: label(i.unit, 'Units'), quantity: num(i.quantity), unitCost: num(i.unitCost), risk: pick(i.risk, riskLevels, 'Medium') };
+    });
+    const outExtras = srcExtras.map(e => ({ id: prefixedId(e.id, 'ex_'), wbsCode: text(e.wbsCode), description: text(e.description), category: label(e.category, 'Other'), planQty: num(e.planQty), planCost: num(e.planCost) }));
+
+    const outActuals = {}, outTimelines = {};
+    idMap.forEach((id, old) => {
+        const a = own(raw.actuals, old), t = own(raw.timelines, old);
+        if (isObj(a)) outActuals[id] = { qty: num(a.qty), cost: num(a.cost) };
+        if (isObj(t)) {
+            outTimelines[id] = { planStart: date(t.planStart), planEnd: date(t.planEnd), actStart: date(t.actStart), actEnd: date(t.actEnd) };
+            const preds = Array.isArray(t.preds) ? t.preds.map(ref).filter(Boolean) : [];
+            if (preds.length) outTimelines[id].preds = preds;
+        }
+    });
+
+    const outIncome = srcIncome.map(m => {
+        const o = { id: prefixedId(m.id, 'inc_'), description: text(m.description), plannedAmount: num(m.plannedAmount), plannedDate: date(m.plannedDate), actualAmount: num(m.actualAmount), actualDate: date(m.actualDate), status: pick(m.status, ['Planned', 'Invoiced', 'Paid'], 'Planned') };
+        if (m.linkId === undefined) o.wbsCode = text(m.wbsCode); // older files: applyState links by WBS code
+        else o.linkId = ref(m.linkId);
+        return o;
+    });
+    const outMs = srcMs.map(m => ({ id: prefixedId(m.id, 'ms_'), name: text(m.name), date: date(m.date), taskId: ref(m.taskId), follow: m.follow === true, done: m.done === true }));
+
+    const meta = obj(raw.meta), as = obj(raw.assumptions), bm = obj(raw.budgetMeta), tm = obj(raw.timelineMeta);
+    return {
+        version: 1,
+        meta: { projectName: text(meta.projectName), clientName: text(meta.clientName), preparedBy: text(meta.preparedBy), projectDate: date(meta.projectDate), currency: pick(meta.currency, Object.keys(CURRENCY_SYMBOLS), ''), description: text(meta.description), budgetNotes: text(meta.budgetNotes) },
+        assumptions: { riskLow: numOr(as.riskLow, 1.05), riskMedium: numOr(as.riskMedium, 1.15), riskHigh: numOr(as.riskHigh, 1.25), riskCritical: numOr(as.riskCritical, 1.40), contingency: numOr(as.contingency, 10), profitMargin: numOr(as.profitMargin, 20) },
+        budgetMeta: { revenueValue: num(bm.revenueValue), currencyLabel: text(bm.currencyLabel) },
+        timelineMeta: { projectStart: date(tm.projectStart), projectEnd: date(tm.projectEnd) },
+        items: outItems, budgetExtras: outExtras, actuals: outActuals, incomeMilestones: outIncome,
+        timelines: outTimelines, scheduleMilestones: outMs, itemCounter: next
+    };
+}
+
+// ---------------- Share via link ----------------
+// The project travels inside the link, after the "#". Browsers never send that part to the web
+// server, so no backend is needed. Formats (base64url):
+//   #share=1.<deflated JSON>    #share=2.<16-byte salt + 12-byte IV + AES-GCM(deflated JSON)>
+const PUBLISHED_URL = 'https://amite0803.github.io/Projectpilot/'; // used when the tool runs from a local file
+const SHARE_PREFIX = '#share=';
+const SHARE_MAX_BYTES = 8 * 1024 * 1024; // limit on unpacked size, so a crafted link cannot exhaust memory
+const SHARE_KDF_ITERATIONS = 600000;
+let shareRequest = 0;
+
+function isShareHash() { return location.hash.startsWith(SHARE_PREFIX); }
+
+function toBase64Url(bytes) {
+    let s = '';
+    for (let i = 0; i < bytes.length; i += 32768) s += String.fromCharCode(...bytes.subarray(i, i + 32768));
+    return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+function fromBase64Url(str) {
+    return Uint8Array.from(atob(str.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+}
+
+async function pipeBytes(bytes, transform, maxBytes) {
+    const reader = new Blob([bytes]).stream().pipeThrough(transform).getReader();
+    const chunks = [];
+    let size = 0;
+    for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        size += value.length;
+        if (size > maxBytes) { reader.cancel(); throw new Error('Shared project is too large'); }
+        chunks.push(value);
+    }
+    return new Uint8Array(await new Blob(chunks).arrayBuffer());
+}
+
+async function shareKey(password, salt, usage) {
+    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(password.normalize('NFC')), 'PBKDF2', false, ['deriveKey']);
+    return crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: SHARE_KDF_ITERATIONS }, base, { name: 'AES-GCM', length: 256 }, false, [usage]);
+}
+
+async function encodeShare(payload, password) {
+    const packed = await pipeBytes(new TextEncoder().encode(JSON.stringify(payload)), new CompressionStream('deflate-raw'), SHARE_MAX_BYTES);
+    if (!password) return '1.' + toBase64Url(packed);
+    const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+    const sealed = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await shareKey(password, salt, 'encrypt'), packed));
+    const out = new Uint8Array(28 + sealed.length);
+    out.set(salt); out.set(iv, 16); out.set(sealed, 28);
+    return '2.' + toBase64Url(out);
+}
+
+async function unpackShare(packed) {
+    const json = new TextDecoder().decode(await pipeBytes(packed, new DecompressionStream('deflate-raw'), SHARE_MAX_BYTES));
+    const payload = JSON.parse(json);
+    return { state: sanitizeState(payload && payload.state), scope: payload.scope, date: /^\d{4}-\d{2}-\d{2}$/.test(payload.date) ? payload.date : '' };
+}
+
+// A copy of the current project holding only what the chosen scope allows.
+function buildShareState(scope) {
+    const s = JSON.parse(JSON.stringify(collectState()));
+    s.items.forEach(i => { delete i.wbsCode; }); // regenerated from the levels when opened
+    // Leave out data that belongs to rows deleted earlier
+    const live = new Set([...s.items, ...s.budgetExtras].map(r => String(r.id)));
+    [s.actuals, s.timelines].forEach(o => Object.keys(o).forEach(k => { if (!live.has(k)) delete o[k]; }));
+    if (scope === 'full') return s;
+
+    s.actuals = {};
+    Object.values(s.timelines).forEach(t => { delete t.actStart; delete t.actEnd; });
+    s.incomeMilestones.forEach(m => { m.actualAmount = 0; m.actualDate = ''; m.status = 'Planned'; });
+    if (scope === 'plan') return s;
+
+    s.items.forEach(i => { if (i.type !== 'headline') { i.unitCost = 0; i.risk = 'Medium'; } });
+    s.budgetExtras.forEach(e => { e.planCost = 0; });
+    s.incomeMilestones = [];
+    s.budgetMeta = {};
+    s.assumptions = {};
+    s.meta.budgetNotes = '';
+    return s;
+}
+
+function openShareModal() {
+    document.getElementById('sharePassword').value = '';
+    resetShareResult();
+    document.getElementById('shareModal').classList.add('open');
+    document.getElementById('shareScope').focus();
+}
+function closeShareModal() {
+    shareRequest++;
+    document.getElementById('shareModal').classList.remove('open');
+}
+function resetShareResult() {
+    shareRequest++; // drops a link that is still being created with the old settings
+    document.getElementById('shareResult').style.display = 'none';
+    document.getElementById('shareCopyBtn').style.display = 'none';
+    document.getElementById('shareLink').value = '';
+    document.getElementById('shareError').textContent = '';
+    const btn = document.getElementById('shareCreateBtn');
+    btn.style.display = '';
+    btn.disabled = false;
+}
+
+async function createShareLink() {
+    resetShareResult();
+    const request = shareRequest;
+    const err = document.getElementById('shareError');
+    const scope = document.getElementById('shareScope').value;
+    const password = document.getElementById('sharePassword').value;
+    if (password && password.length < 8) { err.textContent = 'Use a password of at least 8 characters, or leave it empty.'; return; }
+    if (typeof CompressionStream === 'undefined') { err.textContent = 'This browser is too old to create links. Update it, or use "Save Project File As..." and send the file.'; return; }
+    if (password && !(window.crypto && crypto.subtle)) { err.textContent = 'Password protection is not available here. Open the tool from its https:// address.'; return; }
+
+    const btn = document.getElementById('shareCreateBtn');
+    btn.disabled = true;
+    try {
+        const code = await encodeShare({ scope, date: todayISO(), state: buildShareState(scope) }, password);
+        if (request !== shareRequest) return;
+        const base = location.protocol === 'file:' ? PUBLISHED_URL : location.origin + location.pathname;
+        const link = base + SHARE_PREFIX + code;
+        document.getElementById('shareLink').value = link;
+        document.getElementById('shareNote').textContent = `${link.length.toLocaleString('en-US')} characters.` +
+            (link.length > 8000 ? ' This is a long link and some email or chat apps may cut it. Test it first, or send a project file instead.' : '');
+        document.getElementById('shareResult').style.display = '';
+        document.getElementById('shareCopyBtn').style.display = '';
+        btn.style.display = 'none';
+    } catch (e) {
+        if (request !== shareRequest) return;
+        console.warn('Could not create share link', e);
+        err.textContent = 'Could not create the link. Use "Save Project File As..." and send the file instead.';
+    }
+    btn.disabled = false;
+}
+
+async function copyShareLink() {
+    const box = document.getElementById('shareLink');
+    let ok = false;
+    try { await navigator.clipboard.writeText(box.value); ok = true; }
+    catch (e) { box.focus(); box.select(); try { ok = document.execCommand('copy'); } catch (e2) { ok = false; } }
+    document.getElementById('shareNote').textContent = ok ? 'Link copied. Paste it into an email or chat.' : 'Could not copy automatically. Select the link and press Ctrl+C.';
+}
+
+// ---- Opening a shared link ----
+let lockedShare = null;
+
+async function openSharedProject() {
+    sharedView = true; // set before anything else, so closing the page cannot save over the visitor's project
+    document.body.classList.add('shared-view');
+    document.getElementById('saveText').textContent = 'Shared copy, not saved';
+    if (typeof DecompressionStream === 'undefined') { showShareError('This browser is too old to open shared links. Update it and try again.'); return; }
+    try {
+        const code = decodeURIComponent(location.hash.slice(SHARE_PREFIX.length)).replace(/\s+/g, '');
+        const bytes = fromBase64Url(code.slice(2));
+        if (code.startsWith('1.')) showSharedProject(await unpackShare(bytes));
+        else if (code.startsWith('2.') && bytes.length > 28) {
+            if (!(window.crypto && crypto.subtle)) { showShareError('Password-protected links must be opened from an https:// address.'); return; }
+            lockedShare = bytes;
+            document.getElementById('unlockModal').classList.add('open');
+            document.getElementById('unlockPassword').focus();
+        } else throw new Error('Unknown share format');
+    } catch (e) {
+        console.warn('Could not open shared link', e);
+        showShareError('The link is incomplete or damaged. Ask the sender for a new one, and check that the whole link was copied.');
+    }
+}
+
+async function unlockSharedProject() {
+    const btn = document.getElementById('unlockBtn'), err = document.getElementById('unlockError');
+    const password = document.getElementById('unlockPassword').value;
+    err.textContent = '';
+    btn.disabled = true;
+    let packed;
+    try {
+        const key = await shareKey(password, lockedShare.subarray(0, 16), 'decrypt');
+        packed = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: lockedShare.subarray(16, 28) }, key, lockedShare.subarray(28)));
+    } catch (e) {
+        err.textContent = 'That password does not open this project. If it is correct, the link may be incomplete.';
+        btn.disabled = false;
+        return;
+    }
+    document.getElementById('unlockModal').classList.remove('open');
+    try { showSharedProject(await unpackShare(packed)); }
+    catch (e) { console.warn('Could not open shared link', e); showShareError('The shared project could not be read. Ask the sender for a new link.'); }
+}
+
+function showSharedProject(shared) {
+    applyState(shared.state);
+    const scopeText = { plan: ' Actual costs and received income are not included.', schedule: ' Prices, margins and income are not included, so money figures show as zero.' }[shared.scope] || '';
+    document.getElementById('shareBannerTitle').textContent = `Shared copy: \u2068${shared.state.meta.projectName || 'Untitled project'}\u2069${shared.date ? ` (${shared.date})` : ''}`;
+    document.getElementById('shareBannerText').textContent = `Your changes here are not saved unless you keep a copy.${scopeText}`;
+    document.getElementById('keepSharedBtn').style.display = '';
+    if (shared.scope === 'schedule') switchTab('schedule');
+}
+
+function showShareError(message) {
+    document.getElementById('shareBannerTitle').textContent = 'This shared project could not be opened';
+    document.getElementById('shareBannerText').textContent = message;
+}
+
+function dropShareHash() { history.replaceState(null, '', location.href.split('#')[0]); }
+
+function leaveSharedView() {
+    dropShareHash();
+    location.reload(); // loads the visitor's own project from this browser
+}
+
+function keepSharedProject() {
+    let existing = null;
+    try { existing = localStorage.getItem(STORAGE_KEY); } catch (e) { /* storage blocked */ }
+    if (existing) {
+        if (!confirm('This replaces the project currently saved in this browser. A backup of that project will be downloaded first. Continue?')) return;
+        const url = URL.createObjectURL(new Blob([existing], { type: 'application/json' }));
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `ProjectPilot_backup_${todayISO()}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 10000);
+    }
+    sharedView = false;
+    if (!saveToLocalStorage()) {
+        sharedView = true;
+        alert('This browser could not save the project. Use "Save Project File As..." to keep a copy.');
+        return;
+    }
+    dropShareHash();
+    document.body.classList.remove('shared-view');
+    scheduleSave();
 }
 
 // ---------------- Excel export ----------------
@@ -3115,18 +3604,18 @@ function exportToExcel() {
     // --- Line Items (Pricing) ---
     const secStack = [];
     const itemsData = [
-        ['WBS', 'Level', 'Section', 'Category', 'Description', 'Unit', 'Quantity', 'Unit Cost', 'Base Cost', 'Risk Level', 'Risk Factor', 'Subtotal']
+        ['WBS', 'Level', 'Section', 'Category', 'Description', 'Responsible / Role', 'Unit', 'Quantity', 'Unit Cost', 'Base Cost', 'Risk Level', 'Risk Factor', 'Subtotal']
     ];
     items.forEach((item, idx) => {
         if (item.type === 'headline') {
             secStack.length = item.level - 1;
             secStack.push(item.title);
-            itemsData.push([item.wbsCode, item.level, item.level === 1 ? String(item.title).toUpperCase() : item.title, '', '', '', '', '', '', '', '', groupSubtotal(idx)]);
+            itemsData.push([item.wbsCode, item.level, item.level === 1 ? String(item.title).toUpperCase() : item.title, '', '', item.responsible || '', '', '', '', '', '', '', groupSubtotal(idx)]);
             return;
         }
         const baseCost = item.quantity * item.unitCost;
         const riskFactor = getRiskFactor(item.risk);
-        itemsData.push([item.wbsCode, item.level, secStack.slice(0, item.level - 1).join(' › '), item.category, item.description, item.unit, item.quantity, item.unitCost, baseCost, item.risk, riskFactor, baseCost * riskFactor]);
+        itemsData.push([item.wbsCode, item.level, secStack.slice(0, item.level - 1).join(' › '), item.category, item.description, item.responsible || '', item.unit, item.quantity, item.unitCost, baseCost, item.risk, riskFactor, baseCost * riskFactor]);
     });
     XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(itemsData), 'Pricing - Line Items');
 
@@ -3289,7 +3778,10 @@ function escapeAttr(str) { return escapeHtml(str); }
 // ---------------- Init ----------------
 window.addEventListener('beforeunload', saveToLocalStorage);
 
+window.addEventListener('hashchange', () => { if (isShareHash()) location.reload(); });
+
 (function init() {
+    if (isShareHash()) { openSharedProject(); return; }
     const loaded = loadFromLocalStorage();
     if (!loaded) initializeSampleData();
     else { renderItems(); calculate(); }
