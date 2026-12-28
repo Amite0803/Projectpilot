@@ -56,7 +56,7 @@ dark span shows each section/category. A red dashed line marks today. "Timeline 
 switches the time scale between Days (one column per day, weekends shaded), Weeks (one column
 per week, labelled by its start date) and Months (best for long projects). The task names stay
 pinned on the left while you scroll the chart sideways.
-- Milestones: "+ Add Milestone" for key dates (diamonds on the chart, orange = open, green =
+- Milestones: "Add Milestone" for key dates (diamonds on the chart, orange = open, green =
   done). Link one to a task and tick "follows task end" to keep it on that task's planned
   finish automatically.
 - Dependencies: in "Task Dates & Dependencies" add predecessors to any task (finish-to-start).
@@ -91,13 +91,13 @@ level 1, a subcategory is level 2, a sub-subcategory level 3, and so on (up to 6
 sit beneath the headline they belong to. WBS numbers are generated automatically from the
 levels (1, 1.1, 1.1.1 ...) and renumber themselves whenever you add, delete, move or change
 the level of a row, so the number always follows the level.
-- "+ Add Category Headline" adds a level-1 headline; "+ Add Subcategory" adds a headline one
-  level below the previous one. "+ Add Item" adds a line under the last row.
+- "Category" adds a level-1 headline; "Subcategory" adds a headline one
+  level below the previous one. "Add Item" adds a line under the last row.
 - Use the ◀ ▶ buttons to promote/demote a row. Demoting or promoting a headline takes its
   sub-rows with it (like an outline), and following rows can become part of it, so check the
   numbers after a change. A row can only go one level deeper than the row above it, and a line
   item cannot have children.
-- Use ▲ ▼ to move a row; moving a headline moves everything beneath it.
+- Use the up/down arrow buttons to move a row; moving a headline moves everything beneath it.
 - Each row has a "Responsible / Role" box after the description (the person or role in charge of
   the task); headline rows have one too, for the phase or section owner. It is saved with the
   project and included in the Excel "Pricing - Line Items" sheet.
@@ -130,7 +130,7 @@ and "Budget notes". They are saved with the project, cleared by Clear All, and i
 the Excel "Pricing - Summary" sheet.
 
 Clear All:
-The "🗑️ Clear All" button on the Pricing & Planned Budget tab resets everything on that tab back
+The "Clear All" button on the Pricing & Planned Budget tab resets everything on that tab back
 to a blank slate: all items and category headlines are removed, Project Information
 (name, client, prepared by, date, currency) is cleared, and Assumptions (risk factors,
 contingency, profit margin) are reset to their defaults. It asks for confirmation first

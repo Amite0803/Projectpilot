@@ -214,15 +214,15 @@
     .items-table .variance-neg { color: var(--danger); }
 
     .pricing-items-table th, .pricing-items-table td { padding-left: 0.3rem; padding-right: 0.3rem; }
-    .pricing-items-table th:nth-child(1), .pricing-items-table td:nth-child(1) { min-width: 68px; }
-    .pricing-items-table th:nth-child(2), .pricing-items-table td:nth-child(2) { min-width: 82px; }
-    .pricing-items-table th:nth-child(3), .pricing-items-table td:nth-child(3) { min-width: 100px; }
-    .pricing-items-table th:nth-child(4), .pricing-items-table td:nth-child(4) { min-width: 200px; }
-    .pricing-items-table th:nth-child(5), .pricing-items-table td:nth-child(5) { min-width: 132px; }
-    .pricing-items-table th:nth-child(6), .pricing-items-table td:nth-child(6) { min-width: 84px; }
-    .pricing-items-table th:nth-child(7), .pricing-items-table td:nth-child(7) { min-width: 66px; }
-    .pricing-items-table th:nth-child(8), .pricing-items-table td:nth-child(8) { min-width: 78px; }
-    .pricing-items-table th:nth-child(9), .pricing-items-table td:nth-child(9) { min-width: 118px; }
+    .pricing-items-table th:nth-child(1) { min-width: 52px; }
+    .pricing-items-table th:nth-child(2) { min-width: 74px; }
+    .pricing-items-table th:nth-child(3) { min-width: 92px; }
+    .pricing-items-table th:nth-child(4) { min-width: 190px; }
+    .pricing-items-table th:nth-child(5) { min-width: 112px; }
+    .pricing-items-table th:nth-child(6) { min-width: 78px; }
+    .pricing-items-table th:nth-child(7) { min-width: 58px; }
+    .pricing-items-table th:nth-child(8) { min-width: 74px; }
+    .pricing-items-table th:nth-child(9) { min-width: 108px; }
     .pricing-items-table input[type="number"] { min-width: 0; }
     .pricing-items-table textarea { min-width: 180px; }
     .table-scroll { overflow-x: auto; scrollbar-width: auto; scrollbar-color: #9DB2D1 #E9EEF6; padding-bottom: 2px; }
@@ -232,9 +232,15 @@
     .table-scroll::-webkit-scrollbar-thumb:hover { background: #6F8CB8; }
     .scroll-hint { display: none; align-items: center; gap: 0.4rem; font-size: 0.76rem; color: var(--text-secondary); margin: 0 0 0.45rem; }
     .scroll-hint.show { display: flex; }
-    .pricing-items-table .mv-btn { padding: 0.28rem 0.32rem; margin-right: 0.08rem; }
-    .pricing-items-table .delete-btn { padding: 0.28rem 0.5rem; }
-    .pricing-items-table .risk-cell select { min-width: 64px; }
+    .pricing-items-table .mv-btn, .pricing-items-table .delete-btn { display: inline-block; padding: 0.25rem; margin-right: 0.1rem; }
+    .pricing-items-table .risk-cell { gap: 0.25rem; }
+    .pricing-items-table input, .pricing-items-table select, .pricing-items-table textarea { font-size: 0.8rem; padding: 0.36rem 0.35rem; }
+    .pricing-items-table td select { padding-left: 0.2rem; padding-right: 0; }
+    .pricing-items-table .lvl-ctl { gap: 0.1rem; }
+    .pricing-items-table .lvl-ctl button { padding: 0.15rem; }
+    .pricing-items-table .risk-cell .badge { padding: 0.12rem 0.35rem; text-transform: none; }
+    .pricing-items-table th:nth-child(4) { width: 34%; }
+    .pricing-items-table .risk-cell select { min-width: 80px; width: 80px; }
     .wbs-code { font-family: var(--font-mono); font-weight: 650; font-size: 0.8rem; color: var(--primary-dark); white-space: nowrap; display: inline-block; }
     .lvl-ctl { display: flex; align-items: center; gap: 0.2rem; }
     .lvl-ctl button { border: 1px solid #D9E1EE; background: #fff; border-radius: 6px; cursor: pointer; font-size: 0.6rem; padding: 0.25rem 0.32rem; color: var(--primary); }
@@ -384,30 +390,54 @@
     .share-link-box { width: 100%; height: 84px; resize: vertical; font-family: var(--font-mono); font-size: 0.74rem; word-break: break-all; }
     .form-error { color: #C53030; font-size: 0.84rem; margin-top: 0.5rem; min-height: 1.3em; }
 
-    .grid-pricing { grid-template-columns: minmax(0, 1fr) minmax(230px, 270px); gap: 1.1rem; }
+    .grid-pricing { grid-template-columns: minmax(0, 1fr) 190px; gap: 0.8rem; }
+    .with-ico { display: flex; align-items: center; gap: 0.5rem; }
+    .with-ico .ico { color: var(--primary); }
+    .side-col .with-ico { gap: 0.4rem; }
+    .side-col .with-ico .ico { width: 15px; height: 15px; }
+    .btn .ico { width: 16px; height: 16px; }
+    .info-btn { border: 0; background: none; }
+    .info-btn .ico { width: 22px; height: 22px; }
+    .modal-close { display: grid; place-items: center; }
+    .info-box .ico, .warn-box .ico, .variance-neg .ico { width: 15px; height: 15px; vertical-align: -0.18em; margin-right: 0.35rem; }
+    .mv-btn .ico, .lvl-ctl .ico, .delete-btn .ico { width: 14px; height: 14px; display: block; stroke-width: 2.2; }
+    .wbs-toolbar { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+    .wbs-toolbar .btn { padding: 0.42rem 0.75rem; font-size: 0.8rem; }
+    .how-to { font-size: 0.78rem; color: var(--text-secondary); margin-top: 0.25rem; max-width: 80ch; }
+    .how-to summary { cursor: pointer; color: var(--primary); font-weight: 600; width: fit-content; }
+    .how-to .ico { width: 13px; height: 13px; vertical-align: -0.15em; }
+    .side-col .how-to { margin-top: 0.6rem; font-size: 0.72rem; }
+    .side-label { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-secondary); margin: 0.65rem 0 0.25rem; }
+    .card-header + .side-label { margin-top: 0; }
+    .assumption-label { display: flex; align-items: center; gap: 0.4rem; }
+    .risk-dot { width: 8px; height: 8px; border-radius: 50%; flex: 0 0 auto; }
+    .risk-dot.low { background: #38A169; } .risk-dot.medium { background: #ED8936; } .risk-dot.high { background: #E53E3E; } .risk-dot.critical { background: #97266D; }
     .gantt-labels { box-shadow: 3px 0 5px -3px rgba(16,24,40,0.28); }
 
     /* ============ Responsive ============ */
     @media (min-width: 1101px) {
         .side-col { position: sticky; top: 4.6rem; align-self: start; max-height: calc(100vh - 5.4rem); overflow-y: auto; scrollbar-width: thin; padding-right: 2px; }
-        .side-col .card { padding: 0.75rem 0.85rem !important; margin-bottom: 0.8rem; border-radius: 12px; }
-        .side-col .card-header { margin-bottom: 0.6rem !important; padding-bottom: 0.45rem !important; }
-        .side-col .card-title { font-size: 0.95rem !important; }
-        .side-col h3 { font-size: 0.8rem !important; margin-bottom: 0.35rem !important; }
-        .side-col .assumptions-grid, .side-col .summary-grid { gap: 0.3rem; }
-        .side-col .assumption-item { padding: 0.28rem 0.5rem; border-radius: 8px; }
-        .side-col .assumption-label { font-size: 0.72rem; }
-        .side-col .assumption-input { width: 58px; padding: 0.2rem 0.3rem; font-size: 0.76rem; border-radius: 6px; }
-        .side-col .summary-item { padding: 0.38rem 0.55rem; font-size: 0.72rem; border-radius: 8px; border-left-width: 3px; gap: 0.4rem; }
-        .side-col .summary-value { font-size: 0.76rem; }
-        .side-col .summary-item.total { padding: 0.55rem 0.6rem; font-size: 0.74rem; }
-        .side-col .summary-item.total .summary-value { font-size: 0.95rem; }
+        .side-col .card { padding: 0.65rem 0.7rem; margin-bottom: 0.7rem; border-radius: 12px; }
+        .side-col .card-header { margin-bottom: 0.5rem; padding-bottom: 0.4rem; }
+        .side-col .card-title { font-size: 0.84rem; }
+        .side-col .assumption-item { padding: 0.1rem 0; background: none; border-radius: 0; }
+        .side-col .assumption-label { font-size: 0.75rem; }
+        .side-col .assumption-input { width: 56px; padding: 0.16rem 0.3rem; font-size: 0.75rem; border-radius: 6px; }
+        .side-col .assumptions-grid { gap: 0.12rem; }
+        .side-col .summary-grid { gap: 0; }
+        .side-col .summary-item { padding: 0.3rem 0; font-size: 0.72rem; background: none; border-left: 0; border-radius: 0; border-bottom: 1px solid var(--border); gap: 0.35rem; }
+        .side-col .summary-value { font-size: 0.74rem; white-space: nowrap; }
+        .side-col .summary-item.total { flex-direction: column; align-items: flex-start; gap: 0.1rem; margin-top: 0.5rem; padding: 0.55rem 0.65rem; border: 0; border-radius: 10px; font-size: 0.68rem; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); }
+        .side-col .summary-item.total .summary-value { font-size: 1.05rem; }
         .side-col .category-item { font-size: 0.72rem; padding: 0.3rem 0; }
-        .side-col .info-box { font-size: 0.7rem !important; padding: 0.5rem 0.6rem !important; margin-top: 0.6rem; }
         .side-col .export-section { gap: 0.4rem; margin-top: 0.6rem; }
-        .side-col .export-section .btn { flex: 1 1 100%; padding: 0.4rem 0.6rem; font-size: 0.76rem; }
+        .side-col .export-section .btn { flex: 1 1 100%; padding: 0.4rem 0.6rem; font-size: 0.75rem; }
+        .grid-pricing > div:first-child > .card { padding: 1rem; }
     }
     @media (max-width: 1100px) {
+        .side-col .assumptions-grid { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+        .side-col .assumption-input { width: 66px; flex: 0 0 auto; }
+        .side-col .assumption-item { padding: 0.45rem 0.6rem; }
         .grid, .grid-equal { grid-template-columns: minmax(0, 1fr); }
         .two-col-grid { grid-template-columns: minmax(0, 1fr); }
     }
@@ -477,6 +507,25 @@
     <symbol id="i-down" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12l4 4 4-4"/></symbol>
     <symbol id="i-save" viewBox="0 0 24 24"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7M7 3v4a1 1 0 0 0 1 1h7"/></symbol>
     <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4M22 5h-4M4 17v2M5 18H3"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6"/></symbol>
+    <symbol id="i-chev-up" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></symbol>
+    <symbol id="i-chev-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-chev-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-chev-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5M9 18h6M10 22h4"/></symbol>
+    <symbol id="i-sheet" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7zM14 2v4a2 2 0 0 0 2 2h4M8 13h2M14 13h2M8 17h2M14 17h2"/></symbol>
+    <symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3M12 9v4M12 17h.01"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+    <symbol id="i-move-h" viewBox="0 0 24 24"><path d="m18 8 4 4-4 4M2 12h20M6 8l-4 4 4 4"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/></symbol>
+    <symbol id="i-calc" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M8 6h8M16 14v4M16 10h.01M12 10h.01M8 10h.01M12 14h.01M8 14h.01M12 18h.01M8 18h.01"/></symbol>
+    <symbol id="i-tree" viewBox="0 0 24 24"><path d="M21 12h-8M21 6H8M21 18h-8M3 6v4c0 1.1.9 2 2 2h3M3 10v6c0 1.1.9 2 2 2h3"/></symbol>
+    <symbol id="i-folder-plus" viewBox="0 0 24 24"><path d="M12 10v6M9 13h6M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2z"/></symbol>
+    <symbol id="i-sub" viewBox="0 0 24 24"><path d="m15 10 5 5-5 5M4 4v7a4 4 0 0 0 4 4h12"/></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></symbol>
     <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></symbol>
     <symbol id="i-folder" viewBox="0 0 24 24"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></symbol>
 </svg>
@@ -533,13 +582,13 @@
         <div class="card" style="padding:1rem 1.5rem;">
             <div style="display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap;">
                 <h2 class="card-title" style="font-size:1.4rem;">Pricing &amp; Planned Budget</h2>
-                <button class="info-btn" title="What do these terms mean?" aria-label="Information about price proposal, estimated budget, planned budget and budget baseline" onclick="openInfoModal()">i</button>
+                <button class="info-btn" title="What do these terms mean?" aria-label="Information about price proposal, estimated budget, planned budget and budget baseline" onclick="openInfoModal()"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg></button>
                 <span style="font-size:0.85rem; color:var(--text-secondary);">One set of WBS line items drives both the price proposal and the planned budget.</span>
             </div>
         </div>
 
         <div class="card">
-            <div class="card-header"><h2 class="card-title">Project Information</h2></div>
+            <div class="card-header"><h2 class="card-title with-ico"><svg class="ico" aria-hidden="true"><use href="#i-briefcase"/></svg>Project Information</h2></div>
             <div class="form-grid">
                 <div class="form-group">
                     <label class="form-label">Project Name</label>
@@ -583,17 +632,17 @@
                 <div class="card">
                     <div class="card-header">
                         <div>
-                            <h2 class="card-title">WBS Line Items (Plan)</h2>
-                            <p class="card-subtitle">Build the WBS hierarchy with headlines (level 1) and subcategories (level 2 and deeper); line items sit beneath them. WBS numbers are generated automatically from the level (1, 1.1, 1.1.1 …). Use ◀ ▶ to change a row's level (a headline takes its sub-rows with it) and ▲ ▼ to move it. Subtotals roll up through the levels and become your planned budget on the Budget tab.</p>
+                            <h2 class="card-title with-ico"><svg class="ico" aria-hidden="true"><use href="#i-tree"/></svg>WBS Line Items (Plan)</h2>
+                            <details class="how-to"><summary>How the WBS works</summary>Headlines are level 1 and subcategories level 2 and deeper; line items sit beneath them. WBS numbers are generated from the level (1, 1.1, 1.1.1 …). Use <svg class="ico" aria-hidden="true"><use href="#i-chev-left"/></svg><svg class="ico" aria-hidden="true"><use href="#i-chev-right"/></svg> to change a row's level (a headline takes its sub-rows with it) and <svg class="ico" aria-hidden="true"><use href="#i-chev-up"/></svg><svg class="ico" aria-hidden="true"><use href="#i-chev-down"/></svg> to move it. Subtotals roll up through the levels and become your planned budget on the Budget tab.</details>
                         </div>
-                        <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
-                            <button class="btn btn-outline" onclick="addHeadline('top')">+ Add Category Headline</button>
-                            <button class="btn btn-outline" onclick="addHeadline('sub')">+ Add Subcategory</button>
-                            <button class="btn btn-primary" onclick="addItem()">+ Add Item</button>
-                            <button class="btn btn-danger" onclick="clearAllItems()">🗑️ Clear All</button>
+                        <div class="wbs-toolbar">
+                            <button class="btn btn-outline" onclick="addHeadline('top')"><svg class="ico" aria-hidden="true"><use href="#i-folder-plus"/></svg>Category</button>
+                            <button class="btn btn-outline" onclick="addHeadline('sub')"><svg class="ico" aria-hidden="true"><use href="#i-sub"/></svg>Subcategory</button>
+                            <button class="btn btn-primary" onclick="addItem()"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>Add Item</button>
+                            <button class="btn btn-danger" onclick="clearAllItems()"><svg class="ico" aria-hidden="true"><use href="#i-trash"/></svg>Clear All</button>
                         </div>
                     </div>
-                    <div class="scroll-hint" id="itemsScrollHint">⇆ The table is wider than the window. Scroll sideways (drag the bar below, use Shift + mouse wheel, or swipe) to see all columns.</div>
+                    <div class="scroll-hint" id="itemsScrollHint"><svg class="ico" aria-hidden="true"><use href="#i-move-h"/></svg>The table is wider than the window. Scroll sideways (drag the bar below, use Shift + mouse wheel, or swipe) to see all columns.</div>
                     <div class="table-scroll" id="itemsScroll">
                         <table class="items-table pricing-items-table">
                             <thead>
@@ -605,65 +654,51 @@
                             <tbody id="itemsTableBody"></tbody>
                         </table>
                     </div>
-                    <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
-                        <button class="btn btn-outline" onclick="addHeadline('top')">+ Add Category Headline</button>
-                            <button class="btn btn-outline" onclick="addHeadline('sub')">+ Add Subcategory</button>
-                        <button class="btn btn-secondary" onclick="addItem()">+ Add Another Item</button>
+                    <div class="wbs-toolbar">
+                        <button class="btn btn-outline" onclick="addHeadline('top')"><svg class="ico" aria-hidden="true"><use href="#i-folder-plus"/></svg>Category</button>
+                            <button class="btn btn-outline" onclick="addHeadline('sub')"><svg class="ico" aria-hidden="true"><use href="#i-sub"/></svg>Subcategory</button>
+                        <button class="btn btn-secondary" onclick="addItem()"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>Add Item</button>
                     </div>
                 </div>
             </div>
 
             <div class="side-col">
-                <div class="card" style="padding:1.1rem 1.25rem;">
-                    <div class="card-header" style="margin-bottom:0.85rem; padding-bottom:0.6rem;"><h2 class="card-title" style="font-size:1.1rem;">Assumptions</h2></div>
+                <div class="card">
+                    <div class="card-header"><h2 class="card-title with-ico"><svg class="ico" aria-hidden="true"><use href="#i-sliders"/></svg>Assumptions</h2></div>
+                    <h3 class="side-label">Risk factors (&times; cost)</h3>
                     <div class="assumptions-grid">
-                        <div class="assumption-item">
-                            <span class="assumption-label">Low Risk Factor</span>
-                            <input type="number" class="assumption-input" id="riskLow" value="1.05" step="0.01" min="1" onchange="calculate()">
-                        </div>
-                        <div class="assumption-item">
-                            <span class="assumption-label">Medium Risk Factor</span>
-                            <input type="number" class="assumption-input" id="riskMedium" value="1.15" step="0.01" min="1" onchange="calculate()">
-                        </div>
-                        <div class="assumption-item">
-                            <span class="assumption-label">High Risk Factor</span>
-                            <input type="number" class="assumption-input" id="riskHigh" value="1.25" step="0.01" min="1" onchange="calculate()">
-                        </div>
-                        <div class="assumption-item">
-                            <span class="assumption-label">Critical Risk Factor</span>
-                            <input type="number" class="assumption-input" id="riskCritical" value="1.40" step="0.01" min="1" onchange="calculate()">
-                        </div>
-                        <div class="assumption-item" style="background:#FFF5F5;">
-                            <span class="assumption-label">Contingency Reserve %</span>
-                            <input type="number" class="assumption-input" id="contingency" value="10" step="1" min="0" max="100" onchange="calculate()">
-                        </div>
-                        <div class="assumption-item" style="background:#FFF5F5;">
-                            <span class="assumption-label">Profit Margin %</span>
-                            <input type="number" class="assumption-input" id="profitMargin" value="20" step="1" min="0" max="100" onchange="calculate()">
-                        </div>
+                        <div class="assumption-item"><label class="assumption-label" for="riskLow"><i class="risk-dot low"></i>Low</label><input type="number" class="assumption-input" id="riskLow" value="1.05" step="0.01" min="1" onchange="calculate()"></div>
+                        <div class="assumption-item"><label class="assumption-label" for="riskMedium"><i class="risk-dot medium"></i>Medium</label><input type="number" class="assumption-input" id="riskMedium" value="1.15" step="0.01" min="1" onchange="calculate()"></div>
+                        <div class="assumption-item"><label class="assumption-label" for="riskHigh"><i class="risk-dot high"></i>High</label><input type="number" class="assumption-input" id="riskHigh" value="1.25" step="0.01" min="1" onchange="calculate()"></div>
+                        <div class="assumption-item"><label class="assumption-label" for="riskCritical"><i class="risk-dot critical"></i>Critical</label><input type="number" class="assumption-input" id="riskCritical" value="1.40" step="0.01" min="1" onchange="calculate()"></div>
+                    </div>
+                    <h3 class="side-label">Added on top (%)</h3>
+                    <div class="assumptions-grid">
+                        <div class="assumption-item"><label class="assumption-label" for="contingency">Contingency</label><input type="number" class="assumption-input" id="contingency" value="10" step="1" min="0" max="100" onchange="calculate()"></div>
+                        <div class="assumption-item"><label class="assumption-label" for="profitMargin">Profit</label><input type="number" class="assumption-input" id="profitMargin" value="20" step="1" min="0" max="100" onchange="calculate()"></div>
                     </div>
                 </div>
 
-                <div class="card" style="padding:1.1rem 1.25rem;">
-                    <div class="card-header" style="margin-bottom:0.85rem; padding-bottom:0.6rem;"><h2 class="card-title" style="font-size:1.1rem;">Pricing Summary</h2></div>
+                <div class="card">
+                    <div class="card-header"><h2 class="card-title with-ico"><svg class="ico" aria-hidden="true"><use href="#i-calc"/></svg>Pricing Summary</h2></div>
                     <div class="summary-grid">
                         <div class="summary-item"><span class="summary-label">Base Cost</span><span class="summary-value" id="baseCost">$0</span></div>
-                        <div class="summary-item"><span class="summary-label">Risk-Adjusted Cost</span><span class="summary-value" id="riskAdjustedCost">$0</span></div>
-                        <div class="summary-item highlight"><span class="summary-label">Contingency Reserve</span><span class="summary-value" id="contingencyAmount">$0</span></div>
-                        <div class="summary-item highlight"><span class="summary-label">Profit Amount</span><span class="summary-value" id="profitAmount">$0</span></div>
+                        <div class="summary-item"><span class="summary-label">Risk-Adjusted</span><span class="summary-value" id="riskAdjustedCost">$0</span></div>
+                        <div class="summary-item highlight"><span class="summary-label">Contingency</span><span class="summary-value" id="contingencyAmount">$0</span></div>
+                        <div class="summary-item highlight"><span class="summary-label">Profit</span><span class="summary-value" id="profitAmount">$0</span></div>
                         <div class="summary-item total"><span class="summary-label">TOTAL TENDER PRICE</span><span class="summary-value" id="totalPrice">$0</span></div>
                     </div>
 
                     <div style="margin-top:0.9rem;">
-                        <h3 style="margin-bottom:0.5rem; color:var(--primary-dark); font-size:0.88rem;">Category Breakdown</h3>
+                        <h3 class="side-label">Cost by category</h3>
                         <div id="categoryBreakdown"></div>
                     </div>
 
-                    <div class="info-box" style="padding:0.65rem 0.8rem; font-size:0.78rem;"><strong>💡 How it works:</strong> Base costs are multiplied by risk factors, then contingency and profit are added to calculate the tender price. This total also becomes the Plan baseline on the Budget tab.</div>
+                    <details class="how-to"><summary>How it works</summary>Base costs are multiplied by risk factors, then contingency and profit are added to calculate the tender price. The risk-adjusted cost becomes the Plan on the Budget tab.</details>
 
                     <div class="export-section">
-                        <button class="btn btn-success" onclick="exportToExcel()">📊 Export to Excel</button>
-                        <button class="btn btn-primary" onclick="printSummary()">🖨️ Print</button>
+                        <button class="btn btn-success" onclick="exportToExcel()"><svg class="ico" aria-hidden="true"><use href="#i-sheet"/></svg>Export to Excel</button>
+                        <button class="btn btn-primary" onclick="printSummary()"><svg class="ico" aria-hidden="true"><use href="#i-printer"/></svg>Print</button>
                     </div>
                 </div>
             </div>
@@ -715,8 +750,8 @@
         <div class="card">
             <div class="card-header"><h2 class="card-title">Export</h2></div>
             <div class="export-section">
-                <button class="btn btn-success" onclick="exportToExcel()">📊 Export to Excel</button>
-                <button class="btn btn-primary" onclick="printSummary()">🖨️ Print</button>
+                <button class="btn btn-success" onclick="exportToExcel()"><svg class="ico" aria-hidden="true"><use href="#i-sheet"/></svg>Export to Excel</button>
+                <button class="btn btn-primary" onclick="printSummary()"><svg class="ico" aria-hidden="true"><use href="#i-printer"/></svg>Print</button>
             </div>
         </div>
     </div>
@@ -744,7 +779,7 @@
                     <h2 class="card-title">Budget Tracking — Plan vs Actual</h2>
                     <p class="card-subtitle">Enter actual quantities and costs as work progresses to track variance and ETC</p>
                 </div>
-                <button class="btn btn-primary" onclick="addBudgetRowManual()">+ Add Budget Line</button>
+                <button class="btn btn-primary" onclick="addBudgetRowManual()"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>Add Budget Line</button>
             </div>
             <div style="overflow-x: auto;">
                 <table class="items-table">
@@ -759,7 +794,7 @@
                     <tbody id="budgetTableBody"></tbody>
                 </table>
             </div>
-            <div class="warn-box">⚠️ Rows follow the WBS hierarchy and numbering of the Pricing &amp; Planned Budget tab (risk-adjusted Plan cost); headline rows show the rolled-up totals of everything beneath them. Add extra budget-only lines here if needed; edits to Actual Qty/Cost do not change the Pricing tab.</div>
+            <div class="warn-box"><svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg>Rows follow the WBS hierarchy and numbering of the Pricing &amp; Planned Budget tab (risk-adjusted Plan cost); headline rows show the rolled-up totals of everything beneath them. Add extra budget-only lines here if needed; edits to Actual Qty/Cost do not change the Pricing tab.</div>
         </div>
 
         <div class="card">
@@ -881,7 +916,7 @@
                     <h2 class="card-title">Milestones</h2>
                     <p class="card-subtitle">Key dates for the project. Link a milestone to a task and tick “follows task end” to keep it on that task’s planned finish date automatically.</p>
                 </div>
-                <button class="btn btn-primary" onclick="addScheduleMilestone()">+ Add Milestone</button>
+                <button class="btn btn-primary" onclick="addScheduleMilestone()"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>Add Milestone</button>
             </div>
             <div style="overflow-x:auto;">
                 <table class="items-table milestone-table">
@@ -936,7 +971,7 @@
                     <h2 class="card-title">Income &amp; Revenue Milestones</h2>
                     <p class="card-subtitle">Link each milestone to a WBS item from the Pricing &amp; Planned Budget tab, then track planned vs. actual payments as invoices are raised and collected.</p>
                 </div>
-                <button class="btn btn-primary" onclick="addIncomeMilestone()">+ Add Income Milestone</button>
+                <button class="btn btn-primary" onclick="addIncomeMilestone()"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>Add Income Milestone</button>
             </div>
             <div style="overflow-x: auto;">
                 <table class="items-table income-items-table">
@@ -951,7 +986,7 @@
                     <tbody id="incomeTableBody"></tbody>
                 </table>
             </div>
-            <div class="info-box">💡 The WBS dropdown lists every WBS code you entered for a line item on the Pricing &amp; Planned Budget tab, so income milestones stay connected to the budget line they bill for. Once any milestones exist here, their Planned Amounts replace the manual "Contract / Revenue Value" on the Budget tab, and Actual Amounts feed the Cash Flow section on the Dashboard.</div>
+            <div class="info-box"><svg class="ico" aria-hidden="true"><use href="#i-bulb"/></svg>The WBS dropdown lists every WBS code you entered for a line item on the Pricing &amp; Planned Budget tab, so income milestones stay connected to the budget line they bill for. Once any milestones exist here, their Planned Amounts replace the manual "Contract / Revenue Value" on the Budget tab, and Actual Amounts feed the Cash Flow section on the Dashboard.</div>
         </div>
     </div>
 
@@ -997,7 +1032,7 @@
                         <div class="summary-item highlight"><span class="summary-label">Forecast Cost at Completion</span><span class="summary-value" id="plForecast">$0</span></div>
                         <div class="summary-item total"><span class="summary-label">GROSS MARGIN (Revenue − Actual)</span><span class="summary-value" id="plGrossMargin">$0</span></div>
                     </div>
-                    <div class="info-box"><strong>💡 ETC</strong> = remaining Plan cost for line items not yet fully spent (Plan Total − Actual Total, floored at 0, summed across items where Actual &lt; Plan).</div>
+                    <div class="info-box"><strong><svg class="ico" aria-hidden="true"><use href="#i-bulb"/></svg>ETC</strong> = remaining Plan cost for line items not yet fully spent (Plan Total − Actual Total, floored at 0, summed across items where Actual &lt; Plan).</div>
                 </div>
             </div>
             <div>
@@ -1030,16 +1065,16 @@
             </div>
             <p style="color:var(--text-secondary); margin-bottom:1rem; font-size:0.9rem;">Export everything (Pricing, Budget Plan vs Actual, and P&amp;L Dashboard) into one Excel workbook, or save a project file to re-open later on this or another computer.</p>
             <div class="export-section">
-                <button class="btn btn-success" onclick="exportToExcel()">📊 Export Full Excel Report</button>
-                <button class="btn btn-outline" onclick="exportProjectJSON()">💾 Save Project File As... (.json)</button>
-                <button class="btn btn-primary" onclick="printSummary()">🖨️ Print Dashboard</button>
+                <button class="btn btn-success" onclick="exportToExcel()"><svg class="ico" aria-hidden="true"><use href="#i-sheet"/></svg>Export Full Excel Report</button>
+                <button class="btn btn-outline" onclick="exportProjectJSON()"><svg class="ico" aria-hidden="true"><use href="#i-save"/></svg>Save Project File As... (.json)</button>
+                <button class="btn btn-primary" onclick="printSummary()"><svg class="ico" aria-hidden="true"><use href="#i-printer"/></svg>Print Dashboard</button>
             </div>
         </div>
     </div>
 
     <div class="modal-backdrop" id="infoModal" onclick="if(event.target===this) closeInfoModal()">
         <div class="modal" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
-            <button class="modal-close" onclick="closeInfoModal()" aria-label="Close">×</button>
+            <button class="modal-close" onclick="closeInfoModal()" aria-label="Close"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
             <h2 id="infoModalTitle">Pricing &amp; Planned Budget — key terms</h2>
             <p style="font-size:0.86rem; color:var(--text-secondary);">How the four terms relate in this tool, from first estimate to the reference you track against.</p>
             <div class="info-flow">
@@ -1075,7 +1110,7 @@
 
     <div class="modal-backdrop" id="autoSchedModal" onclick="if(event.target===this) closeAutoSchedule()">
         <div class="modal" role="dialog" aria-modal="true" aria-labelledby="autoSchedTitle">
-            <button class="modal-close" onclick="closeAutoSchedule()" aria-label="Close">×</button>
+            <button class="modal-close" onclick="closeAutoSchedule()" aria-label="Close"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
             <h2 id="autoSchedTitle">Recommended schedule</h2>
             <p style="font-size:0.86rem; color:var(--text-secondary);">Proposes planned start and end dates for every task. Task length comes from quantity and unit (8 hours = 1 day, 1 month = 21 working days; other units default to 5 days). Sections and sub-sections run one after another, tasks inside a section run in parallel, and your dependencies are always respected. Nothing changes until you press Apply, and you can undo it afterwards.</p>
             <div class="form-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top:1rem;">
@@ -1105,7 +1140,7 @@
 
     <div class="modal-backdrop" id="shareModal" onclick="if(event.target===this) closeShareModal()">
         <div class="modal" role="dialog" aria-modal="true" aria-labelledby="shareTitle" style="max-width:620px;">
-            <button class="modal-close" onclick="closeShareModal()" aria-label="Close">×</button>
+            <button class="modal-close" onclick="closeShareModal()" aria-label="Close"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
             <h2 id="shareTitle">Share this project via link</h2>
             <p style="font-size:0.86rem; color:var(--text-secondary);">The link contains a snapshot of the project as it is now. Later changes are not included, so create a new link to share an update. The people you send it to open their own copy and cannot change yours.</p>
             <div class="form-group" style="margin-top:1rem;">
@@ -1369,7 +1404,7 @@ function subtreeEnd(idx) {
 }
 
 function lvlControl(item) {
-    return `<div class="lvl-ctl"><button title="Promote (move up one level)" onclick="changeLevel(${item.id},-1)">◀</button>${levelBadge(item.level)}<button title="Demote (move down one level)" onclick="changeLevel(${item.id},1)">▶</button></div>`;
+    return `<div class="lvl-ctl"><button title="Promote (move up one level)" onclick="changeLevel(${item.id},-1)" aria-label="Promote"><svg class="ico" aria-hidden="true"><use href="#i-chev-left"/></svg></button>${levelBadge(item.level)}<button title="Demote (move down one level)" onclick="changeLevel(${item.id},1)" aria-label="Demote"><svg class="ico" aria-hidden="true"><use href="#i-chev-right"/></svg></button></div>`;
 }
 
 function changeLevel(id, delta) {
@@ -1511,7 +1546,7 @@ function renderItems() {
     const tbody = document.getElementById('itemsTableBody');
     tbody.innerHTML = '';
     items.forEach((item, idx) => {
-        const actions = `<td class="row-actions"><button class="mv-btn" title="Move up" onclick="moveBlock(${item.id},-1)">▲</button><button class="mv-btn" title="Move down" onclick="moveBlock(${item.id},1)">▼</button><button class="delete-btn" title="Delete" onclick="deleteItem(${item.id})">✕</button></td>`;
+        const actions = `<td class="row-actions"><button class="mv-btn" title="Move up" onclick="moveBlock(${item.id},-1)" aria-label="Move up"><svg class="ico" aria-hidden="true"><use href="#i-chev-up"/></svg></button><button class="mv-btn" title="Move down" onclick="moveBlock(${item.id},1)" aria-label="Move down"><svg class="ico" aria-hidden="true"><use href="#i-chev-down"/></svg></button><button class="delete-btn" title="Delete" aria-label="Delete" onclick="deleteItem(${item.id})"><svg class="ico" aria-hidden="true"><use href="#i-trash"/></svg></button></td>`;
         const codeCell = `<td><span class="wbs-code" style="margin-left:${(item.level - 1) * 10}px">${escapeHtml(item.wbsCode)}</span></td>`;
         if (item.type === 'headline') {
             const subtotal = groupSubtotal(idx);
@@ -1553,12 +1588,11 @@ function renderItems() {
             </td>
             <td><input type="number" value="${item.quantity}" onchange="updateItem(${item.id}, 'quantity', this.value)" min="0" step="1"></td>
             <td><input type="number" value="${item.unitCost}" onchange="updateItem(${item.id}, 'unitCost', this.value)" min="0" step="0.01"></td>
-            <td class="risk-cell">
+            <td><div class="risk-cell">
                 <select onchange="updateItem(${item.id}, 'risk', this.value)">
                     ${riskLevels.map(r => `<option value="${r}" ${item.risk === r ? 'selected' : ''}>${r}</option>`).join('')}
                 </select>
-                <span class="badge badge-${item.risk.toLowerCase()}">${riskFactor}x</span>
-            </td>
+                <span class="badge badge-${item.risk.toLowerCase()}">${riskFactor}x</span></div></td>
             <td class="calc-cell">${formatCurrency(subtotal)}</td>
             ${actions}
         `;
@@ -1895,7 +1929,7 @@ function renderBudget() {
                 <td class="calc-cell">${formatCurrency(actualTotal)}</td>
                 <td class="calc-cell ${varClass}">${formatCurrency(variance)}</td>
                 <td class="calc-cell">${pctUsed.toFixed(0)}%</td>
-                <td><button class="delete-btn" onclick="deleteBudgetExtra('${row.id}')">✕</button></td>
+                <td><button class="delete-btn" title="Delete" aria-label="Delete" onclick="deleteBudgetExtra('${row.id}')"><svg class="ico" aria-hidden="true"><use href="#i-trash"/></svg></button></td>
             `;
         }
         tbody.appendChild(tr);
@@ -2010,7 +2044,7 @@ function renderIncomeTab() {
                 </select>
             </td>
             <td class="calc-cell ${varClass}">${formatCurrency(variance)}</td>
-            <td><button class="delete-btn" onclick="deleteIncomeMilestone('${m.id}')">✕</button></td>
+            <td><button class="delete-btn" title="Delete" aria-label="Delete" onclick="deleteIncomeMilestone('${m.id}')"><svg class="ico" aria-hidden="true"><use href="#i-trash"/></svg></button></td>
         `;
         tbody.appendChild(tr);
     });
@@ -2351,7 +2385,7 @@ function renderCashflowAnalysis() {
     if (n.actualOnPlanDates > 0) lines.push(`${formatCurrency(n.actualOnPlanDates)} of actual cost has no actual dates, so it is placed on the planned dates.`);
     if (n.unschedPlannedIn > 0) lines.push(`${formatCurrency(n.unschedPlannedIn)} of planned income has no planned date and is not shown.`);
     if (n.unschedActualIn > 0) lines.push(`${formatCurrency(n.unschedActualIn)} of received income has no actual date and is not shown.`);
-    document.getElementById('cfaNotes').innerHTML = lines.length ? `<div class="warn-box">⚠️ ${lines.join('<br>')}</div>` : '';
+    document.getElementById('cfaNotes').innerHTML = lines.length ? `<div class="warn-box"><svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg>${lines.join('<br>')}</div>` : '';
 }
 
 // ---------------- Budget timeline table ----------------
@@ -2629,8 +2663,8 @@ function renderAutoPreview() {
     const changed = res.rows.filter(r => !r.fixed && r.status !== 'Unchanged').length;
     let html = `<div class="info-box" style="margin:0.8rem 0;"><strong>${res.startISO} → ${res.finishISO}</strong> (${res.spanDays} ${res.workdays ? 'working' : 'calendar'} days). ${changed} task${changed === 1 ? '' : 's'} will get new planned dates${res.milestones.length ? `, plus ${res.milestones.length} phase milestone${res.milestones.length === 1 ? '' : 's'}` : ''}.</div>`;
     const endLimit = parseISO(o.end);
-    if (endLimit !== null && parseISO(res.finishISO) > endLimit) html += `<div class="warn-box" style="margin:0 0 0.8rem;">⚠️ The schedule finishes after your project end date (${o.end}). Tick “Fit the schedule to the project end date” to compress it.</div>`;
-    res.notes.forEach(n => { html += `<div class="warn-box" style="margin:0 0 0.8rem;">⚠️ ${escapeHtml(n)}</div>`; });
+    if (endLimit !== null && parseISO(res.finishISO) > endLimit) html += `<div class="warn-box" style="margin:0 0 0.8rem;"><svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg>The schedule finishes after your project end date (${o.end}). Tick “Fit the schedule to the project end date” to compress it.</div>`;
+    res.notes.forEach(n => { html += `<div class="warn-box" style="margin:0 0 0.8rem;"><svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg>${escapeHtml(n)}</div>`; });
     sum.innerHTML = html;
     const statusCls = { New: 'variance-pos', Moved: 'variance-neg', Kept: '', Unchanged: '' };
     let t = '<table class="items-table"><thead><tr><th>WBS</th><th>Task</th><th>Start</th><th>End</th><th>Days</th><th>Status</th></tr></thead><tbody>';
@@ -3061,7 +3095,7 @@ function renderMilestonesTable(ctx) {
             <td><input type="date" value="${date}" ${follows ? 'disabled' : ''} onchange="updateScheduleMilestone('${m.id}','date',this.value)"></td>
             <td style="text-align:center;"><input type="checkbox" style="width:auto;" ${m.follow ? 'checked' : ''} ${m.taskId ? '' : 'disabled'} onchange="updateScheduleMilestone('${m.id}','follow',this.checked)"></td>
             <td style="text-align:center;"><input type="checkbox" style="width:auto;" ${m.done ? 'checked' : ''} onchange="updateScheduleMilestone('${m.id}','done',this.checked)"></td>
-            <td><button class="delete-btn" onclick="deleteScheduleMilestone('${m.id}')">✕</button></td>`;
+            <td><button class="delete-btn" title="Delete" aria-label="Delete" onclick="deleteScheduleMilestone('${m.id}')"><svg class="ico" aria-hidden="true"><use href="#i-trash"/></svg></button></td>`;
         tbody.appendChild(tr);
     });
     if (!scheduleMilestones.length) {
@@ -3086,7 +3120,7 @@ function renderDependencyTable(ctx) {
             .filter(o => String(o.id) !== String(r.id) && !info.preds.includes(String(o.id)) && !wouldCreateCycle(ctx, r.id, o.id))
             .map(o => `<option value="${escapeAttr(o.id)}">${escapeHtml(shortLabel(rowLabel(o), 44))}</option>`).join('');
         const status = info.conflicts.length
-            ? `<span class="variance-neg">⚠ starts ${Math.max(...info.conflicts.map(c => c.days))}d too early</span>`
+            ? `<span class="variance-neg"><svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg>starts ${Math.max(...info.conflicts.map(c => c.days))}d too early</span>`
             : (info.preds.length ? '<span class="variance-pos">✓ OK</span>' : '—');
         const tr = document.createElement('tr');
         tr.innerHTML = `
@@ -3102,7 +3136,7 @@ function renderDependencyTable(ctx) {
 
     const sum = document.getElementById('ganttSummary');
     if (sum) {
-        if (conflictList.length) sum.innerHTML = `<div class="warn-box" style="margin:0 0 1rem;">⚠️ ${conflictList.length} dependency conflict${conflictList.length > 1 ? 's' : ''} (shown as red arrows):<br>${conflictList.map(escapeHtml).join('<br>')}<br><em>Use “Fix dependency conflicts” to shift those tasks automatically.</em></div>`;
+        if (conflictList.length) sum.innerHTML = `<div class="warn-box" style="margin:0 0 1rem;"><svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg>${conflictList.length} dependency conflict${conflictList.length > 1 ? 's' : ''} (shown as red arrows):<br>${conflictList.map(escapeHtml).join('<br>')}<br><em>Use “Fix dependency conflicts” to shift those tasks automatically.</em></div>`;
         else if (depCount) sum.innerHTML = `<div class="info-box" style="margin:0 0 1rem;">✓ All ${depCount} dependenc${depCount > 1 ? 'ies are' : 'y is'} satisfied (each task starts after its predecessors finish).</div>`;
         else sum.innerHTML = '<p style="color:var(--text-secondary); font-size:0.85rem; margin-bottom:1rem;">No dependencies yet — add predecessors in the table below the chart. Arrows run from a predecessor’s finish to the successor’s start.</p>';
     }
